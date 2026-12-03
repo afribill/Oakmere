@@ -9,3 +9,4 @@ functions
 _routes.json
 node_modules
 .wrangler
+tools

@@ -1,26 +1,31 @@
 # oakmerewoodcare.com
 
-The Oakmere Wood Care website. Plain HTML, CSS and JavaScript with **no build step**: what you upload is exactly what goes live. `index.html` is the home page.
+The Oakmere website: natural beeswax care for wood, kitchen and leather. Plain HTML, CSS and JavaScript with **no build step**: what you upload is exactly what goes live. `index.html` is the home page.
+
+## The two things you will edit most
+
+1. **`data/products.js`: prices, Amazon links, settings.** Every price, buy button, "coming soon" state, your email, Pinterest link and MailerLite form URL is in this one file. Instructions are at the top of the file. Change a price there and every page shows the new price as soon as the commit is live.
+2. **`images/`: product and lifestyle photos.** Each photo has a clear name (for example `wood-polish-200g-1.jpg`, `boot-wax-200g-3.jpg`, `category-leather-care.jpg`). To swap a photo, upload a new one **with exactly the same file name**. Square photos (1:1, about 1200 × 1200 px) work best for products; JPG under 300 KB keeps pages fast.
 
 ## What's in this folder
 
 | Path | What it is |
 |---|---|
 | `index.html` | Home page |
-| `products/` | Shop page plus one page per product |
+| `wood-care/`, `kitchen-care/`, `leather-care/`, `kits-gifts/` | Category pages (main menu) |
+| `products/` | All products, plus one page per product |
+| `guides/` | How-to guides hub and the guides (the pages your Pinterest pins link to) |
 | `beeswax-wood-polish/`, `furniture-polish/`, `cutting-board-wax/`, `food-safe-wood-finish/`, `made-in-canada-wood-care/` | Keyword pages for Google |
-| `guides/` | Care guides hub and five how-to guides (the pages your Pinterest pins link to) |
 | `faq/`, `about/`, `contact/`, `privacy/`, `404.html` | Information pages |
-| `assets/js/site.js` | **Your settings are at the top of this file** (email, MailerLite, Pinterest) |
-| `assets/css/site.css` | All the styling |
-| `assets/img/` | Photos, as `.webp` with `.jpg` fallbacks |
-| `assets/pins/` | 1000×1500 Pinterest pin images, one per product and guide |
-| `assets/og/` | 1200×630 share images for Facebook, iMessage, Slack and others |
-| `assets/video/` | The two product videos, compressed to about 1 MB each |
-| `functions/api/pins.js`, `_routes.json` | Fetches your latest Pinterest pins for the moving strip |
+| `data/products.js` | **Prices, Amazon links and settings** |
+| `images/` | **Photos** (swap by uploading a file with the same name) |
+| `assets/css/site.css`, `assets/js/site.js` | Styling and site behaviour |
+| `assets/pins/`, `assets/og/` | Pinterest pin images (1000×1500) and link-preview images (1200×630) |
+| `assets/video/` | The two product videos |
+| `functions/api/pins.js`, `worker.js`, `wrangler.jsonc`, `_routes.json` | Cloudflare pieces: latest Pinterest pins, and the Worker setup |
+| `_headers`, `_redirects` | Cloudflare caching/security rules, and redirects for moved pages |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | For Google, Bing and AI assistants |
-| `_headers` | Cloudflare Pages settings (security and caching) |
-| `site.webmanifest`, `favicon.*`, `apple-touch-icon.png` | Icons |
+| `tools/` | Optional: the script that regenerates every page from the product data (not needed to run the site) |
 
 ---
 
@@ -94,37 +99,45 @@ Check it: open `https://oakmerewoodcare.com/robots.txt`. The first line should r
 - To check it after going live, open `https://oakmerewoodcare.com/api/pins`. You should see a list of your pins. If you see `{"pins":[]}`, make sure the Pinterest profile is public.
 - If you ever change your Pinterest username, edit the first line of `functions/api/pins.js`.
 
-## 7. Your settings (top of `assets/js/site.js`)
+## 7. Your settings (in `data/products.js`)
 
-Open `assets/js/site.js` on GitHub, click the pencil icon, and edit the lines at the top:
+Open `data/products.js` on GitHub, click the pencil icon, and edit the `settings` block at the top:
 
 ```js
-MAILERLITE_FORM_URL: "",
-CONTACT_EMAIL: "hello@oakmerewoodcare.com",
-PINTEREST_PROFILE_URL: "https://www.pinterest.com/oakmerewoodcare/",
-POPUP_DELAY_SECONDS: 6
+"shopUrl": "https://www.amazon.ca/s?k=Oakmere",
+"contactEmail": "hello@oakmerewoodcare.com",
+"pinterestUrl": "https://www.pinterest.com/oakmerewoodcare/",
+"mailerliteFormUrl": "",
+"notifyFormUrl": "",
+"popupDelaySeconds": 6
 ```
 
-- **CONTACT_EMAIL:** where sign-ups go while MailerLite isn't connected. The button opens the visitor's email app with a pre-filled sign-up message to this address, so no sign-up is lost.
-- **MAILERLITE_FORM_URL:** to collect sign-ups automatically:
+- **shopUrl:** where the header "Shop" button goes. If you set up an Amazon Brand Store, paste its link here.
+- **contactEmail:** where sign-ups go while MailerLite isn't connected. The button opens the visitor's email app with a pre-filled message to this address, so no sign-up is lost.
+- **mailerliteFormUrl:** to collect the 10% sign-ups automatically:
   1. In MailerLite, go to **Forms → Embedded forms → Create**, add only an email field, and turn on **double opt-in**.
   2. Open the form's **HTML code** and find `action="https://assets.mailerlite.com/jsonp/.../subscribe"`.
   3. Paste that full URL between the quotes.
-  4. In MailerLite, create an **automation** triggered when someone joins the form's group, and have it send the 10% code. Create the code in **Amazon Seller Central → Advertising → Promotions → Percentage off**.
-- **PINTEREST_PROFILE_URL:** where the "Follow Oakmere on Pinterest" buttons go.
+  4. Create an **automation** triggered when someone joins the form's group, and have it send the 10% code. Create the code in **Amazon Seller Central → Advertising → Promotions → Percentage off**.
+- **notifyFormUrl:** optional. Make a second MailerLite form (for example a "Launch alerts" group) and paste its URL here so "Notify me" sign-ups for coming-soon products go to their own list. If it's empty, they go to the main list.
+- **pinterestUrl:** where the "Follow Oakmere on Pinterest" buttons go.
 
-Commit the change, and it's live within a couple of minutes. CSS and JS changes can take up to an hour to reach returning visitors, because browsers cache those files.
+### Launching a coming-soon product
+In `data/products.js`, find the product (for example `"id": "boot-wax-200g"`), set `"status": "available"`, and fill in `"priceCAD"` and `"asinCA"`. The "Notify me" buttons turn into "Buy on Amazon" buttons on every page.
+
+Commit the change, and it's live within a couple of minutes. Browsers may keep the old version of `data/products.js` for up to 5 minutes, and CSS/JS changes for up to an hour.
 
 ## 8. When you add or change a page
 
-- New page: copy an existing page's folder and edit it. Each page needs its own `<title>`, meta description, canonical link and one `<h1>`.
-- Add the new address to `sitemap.xml` and `llms.txt`, and link to it from the menu and footer in every page.
+- Small text edits: edit the page's `index.html` directly on GitHub.
+- Big changes (new products, new pages, changing the menu): the pages are generated by `tools/build.py` from `data/products.js` and `tools/content.py`. Ask Claude to make the change and regenerate, or run `python3 tools/build.py` and `python3 tools/render.py` yourself.
+- Every new page needs its own `<title>`, meta description, canonical link and one `<h1>`, and must be added to `sitemap.xml` and `llms.txt` (the build script does this for you).
 - After a big change, resubmit the sitemap in Search Console.
 
 ## Notes
 
-- Buy buttons link straight to Amazon. Visitors in Canada see Amazon.ca first and everyone else sees Amazon.com first; both are always shown when a product is on both.
-- The pop-up appears after 6 seconds, once per visitor. It never comes back after it's closed or submitted, and it doesn't appear on the Contact or Privacy pages.
-- No ratings or reviews appear in the site or its structured data. Add them only when you have real ones you are allowed to quote.
-- Prices on the site: 200 g tins CA$27.99 / US$18.99, 100 g tins CA$21.99, Cutting Board Oil CA$27.99. When a price changes on Amazon, update it on the product pages (search each file for the old price; it appears in the buttons, the facts table and the structured data) and in `llms.txt`.
+- Buy buttons link straight to Amazon.ca. Products also sold on Amazon.com show a second "Buy on Amazon.com" link for US visitors.
+- The 10% pop-up appears after 6 seconds, once per visitor. It never comes back after it's closed or submitted, and it doesn't appear on the Contact or Privacy pages.
+- No ratings or reviews appear on the site or in its structured data. Add them only when you have real ones you are allowed to quote.
+- The old guide address `/guides/how-to-season-a-new-cutting-board/` now redirects to `/guides/how-to-oil-and-condition-a-cutting-board/` (see `_redirects`), so existing links and pins keep working.
 - Videos play only when a visitor presses play, so they don't slow the pages down.
