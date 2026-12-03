@@ -175,7 +175,6 @@ def footer():
     </div>
     <div class="fbottom">
       <p>&copy; <span data-year>2026</span> Denejo Inc. All rights reserved. Oakmere&trade; is a trademark of Denejo Inc.</p>
-      <p>Denejo Inc., Kingston, Ontario, Canada</p>
       <p>Amazon, Amazon.ca and Amazon.com are trademarks of Amazon.com, Inc. or its affiliates.</p>
     </div>
   </div>
@@ -408,7 +407,7 @@ BEST = [i for i in PROD if PROD[i].get('bestSeller')]
 def home():
     tiles = ''.join(
         f'<a class="ctile tone-{CATEGORIES[k]["tone"]}" href="{CATEGORIES[k]["path"]}">{img(CATEGORIES[k]["image"], CATEGORIES[k]["image_alt"], w=960, h=1200)}'
-        f'<span class="ctile-label"><span class="ctile-name">{e(CATEGORIES[k]["name"])}</span><span class="ctile-cta">Shop now {ICON["arrow"]}</span></span></a>'
+        f'<span class="ctile-label"><span class="ctile-name">{e(CATEGORIES[k]["name"])}</span><span class="ctile-cta"><span class="cta-text">Shop now</span> {ICON["arrow"]}</span></span></a>'
         for k in CAT_ORDER)
     teasers = ''.join(guide_card(p) for p in ['/guides/how-to-polish-wood-furniture/', '/guides/how-to-oil-and-condition-a-cutting-board/', '/guides/how-to-waterproof-leather-boots-with-beeswax/'])
     body = f'''<section class="hero" aria-labelledby="hero-h">
