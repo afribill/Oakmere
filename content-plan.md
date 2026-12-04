@@ -5,7 +5,7 @@ headings and FAQs, so pages don't compete with each other. Every article gets: a
 box (AEO/AI answers), step lists, an FAQ block with FAQPage schema, internal links, a Pinterest pin.
 
 To add the next set, say "update blog" and name the set (or let Claude pick the next one below).
-Articles live in tools/blog.py (sets 1-3) and tools/blog_set4.py onward; run `python3 tools/build.py` then `python3 tools/render.py`.
+Articles live in tools/blog.py (sets 1-3) and tools/blog_setN.py for later sets; run `python3 tools/build.py` then `python3 tools/render.py`.
 
 Status: LIVE = published · NEXT = next set · PLAN = queued
 
@@ -26,12 +26,12 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/how-to-fix-scuffed-leather-boots/ | leather boot repair | scuffs, scratches, dry cracked leather |
 | LIVE | /guides/how-to-care-for-brown-leather-boots/ | brown leather boot wax | brown boot polish, darkening |
 | LIVE | /guides/how-to-shine-black-leather-boots/ | black leather boot polish | black wax polish |
-| NEXT | /guides/how-to-care-for-a-leather-jacket/ | leather jacket conditioner | beeswax leather jacket |
-| PLAN | /guides/how-to-care-for-leather-bags-and-belts/ | leather bag conditioner | wallet, belt care |
-| PLAN | /guides/how-to-care-for-cowboy-boots/ | leather cowboy boots cleaner | western boot care |
-| NEXT | /guides/how-to-break-in-leather-boots/ | how to soften leather boots | stiff new boots |
-| PLAN | /guides/how-to-dry-wet-leather-boots/ | how to dry leather boots | soaked boots |
-| PLAN | /guides/how-to-store-leather-boots/ | storing boots off-season | shoe trees |
+| LIVE | /guides/how-to-care-for-a-leather-jacket/ | leather jacket conditioner | beeswax leather jacket |
+| NEXT | /guides/how-to-care-for-leather-bags-and-belts/ | leather bag conditioner | wallet, belt care |
+| NEXT | /guides/how-to-care-for-cowboy-boots/ | leather cowboy boots cleaner | western boot care |
+| LIVE | /guides/how-to-break-in-leather-boots/ | how to soften leather boots | stiff new boots |
+| LIVE | /guides/how-to-dry-wet-leather-boots/ | how to dry leather boots | soaked boots |
+| NEXT | /guides/how-to-store-leather-boots/ | storing boots off-season | shoe trees |
 | PLAN | /guides/can-you-use-boot-wax-on-suede/ | suede vs smooth leather | nubuck |
 | PLAN | /guides/how-to-care-for-hiking-boots/ | leather hiking boot wax | |
 
@@ -49,12 +49,12 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/how-to-care-for-antique-furniture/ | antique furniture polish | |
 | LIVE | /guides/how-often-to-polish-wood-furniture/ | how often to wax furniture | |
 | LIVE | /guides/spray-furniture-polish-vs-beeswax/ | spray furniture polish vs beeswax | is spray polish bad for wood, spray vs paste wax |
-| NEXT | /guides/how-to-polish-wood-kitchen-cabinets/ | wood cabinet polish | greasy cabinets |
-| PLAN | /guides/how-to-care-for-wood-dining-table/ | dining table care | |
-| PLAN | /guides/how-to-care-for-teak-furniture/ | teak oil vs wax | |
+| LIVE | /guides/how-to-polish-wood-kitchen-cabinets/ | wood cabinet polish | greasy cabinets |
+| NEXT | /guides/how-to-care-for-wood-dining-table/ | dining table care | |
+| NEXT | /guides/how-to-care-for-teak-furniture/ | teak oil vs wax | |
 | PLAN | /guides/how-to-wax-unfinished-wood/ | beeswax on raw wood | |
 | PLAN | /guides/how-to-remove-old-wax-buildup/ | wax buildup on furniture | |
-| NEXT | /guides/wood-care-in-dry-canadian-winters/ | wood furniture dry winter | cracking, humidity |
+| LIVE | /guides/wood-care-in-dry-canadian-winters/ | wood furniture dry winter | cracking, humidity |
 | PLAN | /guides/how-to-care-for-wooden-toys/ | food-safe finish for toys | |
 | PLAN | /guides/how-to-polish-wood-floors-vs-furniture/ | can you wax wood floors | |
 
@@ -72,10 +72,10 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/how-to-fix-a-cracked-or-warped-cutting-board/ | cracked cutting board | warped board |
 | LIVE | /guides/how-often-to-oil-a-cutting-board/ | how often to oil cutting board | |
 | LIVE | /guides/how-to-care-for-wooden-spoons-and-utensils/ | wooden spoon oil | |
-| NEXT | /guides/how-to-care-for-a-charcuterie-board/ | charcuterie board care | |
-| PLAN | /guides/how-to-remove-stains-and-smells-from-a-cutting-board/ | cutting board smells | |
-| NEXT | /guides/wood-vs-plastic-cutting-boards/ | wood vs plastic cutting board | |
-| PLAN | /guides/how-to-care-for-a-wooden-salad-bowl/ | salad bowl oil | |
+| LIVE | /guides/how-to-care-for-a-charcuterie-board/ | charcuterie board care | |
+| NEXT | /guides/how-to-remove-stains-and-smells-from-a-cutting-board/ | cutting board smells | |
+| LIVE | /guides/wood-vs-plastic-cutting-boards/ | wood vs plastic cutting board | |
+| LIVE | /guides/how-to-care-for-a-wooden-salad-bowl/ | salad bowl oil | |
 | PLAN | /guides/end-grain-vs-edge-grain-boards/ | end grain cutting board care | |
 
 ## Rules for every article

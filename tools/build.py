@@ -86,7 +86,7 @@ FOOT = [
                        ('All guides', '/guides/')]),
     ('Learn', [('Beeswax wood polish', '/beeswax-wood-polish/'), ('Furniture polish', '/furniture-polish/'),
                ('Cutting board wax', '/cutting-board-wax/'), ('Food-safe wood finish', '/food-safe-wood-finish/'),
-               ('Canadian wood care', '/made-in-canada-wood-care/')]),
+               ('Canadian wood care', '/made-in-canada-wood-care/'), ('Videos', '/videos/')]),
     ('Oakmere', [('About', '/about/'), ('FAQ', '/faq/'), ('Contact', '/contact/'), ('Privacy policy', '/privacy/')]),
 ]
 
@@ -248,6 +248,14 @@ def video_ld(key, path):
     return {'@type': 'VideoObject', '@id': url(path) + '#video-' + key, 'name': v['title'], 'description': v['desc'],
             'thumbnailUrl': [url('/images/' + v['poster'])], 'uploadDate': '2026-11-16T09:00:00-05:00', 'duration': v['dur'],
             'contentUrl': url(f'/assets/video/{v["file"]}.mp4'), 'publisher': {'@id': DOMAIN + '/#org'}}
+CAT_VIDEOS = {'wood-care': ['polish'], 'kitchen-care': ['block', 'oil'], 'kits-gifts': ['polish', 'block', 'oil']}
+VIDEO_PRODUCT = {'polish': 'wood-polish-200g', 'block': 'butcher-block-200g', 'oil': 'cutting-board-oil'}
+def videos_band(keys, title='See it in action', sub='', band='band'):
+    cards = ''.join(video_block(k) for k in keys)
+    cls = 'videos vgrid' + (' vgrid-1' if len(keys) == 1 else '')
+    p = f'<p>{e(sub)}</p>' if sub else ''
+    return (f'<section class="{band}" aria-labelledby="vid-h"><div class="wrap"><div class="sec-head"><h2 id="vid-h">{e(title)}</h2>{p}</div>'
+            f'<div class="{cls}">{cards}</div></div></section>')
 def video_block(key, tag='h3'):
     v = VIDEOS[key]
     return (f'<figure class="video-card"><video controls playsinline preload="none" width="1280" height="720" poster="/images/{v["poster"]}" aria-label="{e(v["title"])}">'
@@ -490,6 +498,7 @@ def category(k):
     {soon_note}
   </div>
 </section>
+{videos_band(CAT_VIDEOS[k], 'See it in action', 'Short videos of Oakmere at work on real wood.', 'band band-dark') if k in CAT_VIDEOS else ''}
 <section class="band band-paper" aria-labelledby="cg-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="cg-h">Guides for {e(c["name"].lower())}</h2><p><a class="text-link" href="/guides/">See all guides</a></p></div>
@@ -503,7 +512,7 @@ def category(k):
   </div>
 </section>'''
     items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(PROD[i]['page']) if PROD[i]['page'] else url(path), 'name': 'Oakmere ' + PROD[i]['name']} for n, i in enumerate(pids)]
-    ld = [faq_ld(path, c['faqs']), {'@type': 'CollectionPage', '@id': url(path) + '#collection', 'name': c['name'], 'url': url(path),
+    ld = [video_ld(v, path) for v in CAT_VIDEOS.get(k, [])] + [faq_ld(path, c['faqs']), {'@type': 'CollectionPage', '@id': url(path) + '#collection', 'name': c['name'], 'url': url(path),
           'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}]
     out(path, c['title'], c['desc'], page(path, c['title'], c['desc'], body, crumbs=crumbs, ld=ld), kind='category', priority='0.9')
 
@@ -670,6 +679,19 @@ def guides_hub():
     desc = 'Oakmere care guides: how to polish wood furniture with beeswax, oil and condition cutting boards, and clean, wax and waterproof leather boots.'
     items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(p), 'name': guide_title(p)} for n, p in enumerate(allp)]
     out('/guides/', title, desc, page('/guides/', title, desc, body, crumbs=crumbs, ld=[{'@type': 'CollectionPage', '@id': url('/guides/') + '#collection', 'name': 'How-to guides', 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}]), priority='0.8')
+
+def videos_page():
+    crumbs = [('Home', '/'), ('Videos', '/videos/')]
+    blocks = ''
+    for k in ['polish', 'block', 'oil']:
+        p = PROD[VIDEO_PRODUCT[k]]
+        blocks += (f'<div class="vrow">{video_block(k, "h2")}<div class="vrow-cta">{product_cta(VIDEO_PRODUCT[k])}</div></div>')
+    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>Oakmere in action</h1><p>See what Canadian beeswax does for dry furniture, cutting boards and butcher block, in under 15 seconds each.</p></div></div></header>
+<section class="band"><div class="wrap vlist">{blocks}</div></section>
+{gallery_strip()}'''
+    title = 'Oakmere Videos | Beeswax Wood Polish & Cutting Board Care in Action'
+    desc = 'Watch Oakmere Beeswax Wood Polish restore dull furniture, and Butcher Block Conditioner and Cutting Board Oil bring dry boards back to life.'
+    out('/videos/', title, desc, page('/videos/', title, desc, body, crumbs=crumbs, ld=[video_ld(k, '/videos/') for k in ['polish', 'block', 'oil']]), priority='0.6')
 
 def faq_page():
     qas = [FAQ[k] for k in FAQ_PAGE]
@@ -844,7 +866,7 @@ if __name__ == '__main__':
     for pid in COPY: product(pid)
     products_all()
     for p in GUIDES: article(p)
-    guides_hub(); faq_page(); about(); contact(); privacy(); notfound()
+    guides_hub(); videos_page(); faq_page(); about(); contact(); privacy(); notfound()
     order = sitemap(); llms(order)
     json.dump(PAGES, open(os.path.join(HERE, 'pages.json'), 'w'), indent=1)
     print(len(PAGES), 'pages built')

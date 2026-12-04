@@ -714,3 +714,5 @@ TOPIC_OF = {  # topics for guides written before the blog
 # later sets live in their own files
 from blog_set4 import SET4
 BLOG.update(SET4)
+from blog_set5 import SET5
+BLOG.update(SET5)
