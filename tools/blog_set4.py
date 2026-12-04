@@ -17,7 +17,7 @@ SET4['/guides/how-to-condition-leather-boots/'] = dict(
     h1='How to condition leather boots',
     lede='Conditioned leather stays soft, flexes without cracking and looks better every year. Here is the complete routine, start to finish.',
     answer='Clean the boots with a brush and damp cloth, let them dry, then work a beeswax boot wax into the leather in small circles, with extra on the creases. Leave it 15 to 20 minutes and buff. A beeswax boot wax conditions and waterproofs in one step. Repeat every few weeks in winter and a few times a year otherwise.',
-    photo='leather-step-2.jpg', product='boot-wax-200g',
+    photo='leather-step-2.jpg', video='boot', product='boot-wax-200g',
     pin=('How to condition leather boots', 'The clean, condition and protect routine'),
     related=['/guides/boot-wax-vs-conditioner-vs-polish/', WP, '/guides/how-to-fix-scuffed-leather-boots/', '/leather-care/'],
     faqs=[

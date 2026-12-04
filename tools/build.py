@@ -239,6 +239,9 @@ VIDEOS = {
     'block': dict(file='oakmere-butcher-block-conditioner-video', poster='oakmere-butcher-block-conditioner-video-poster.jpg', dur='PT13S',
                   title='From dry to deep and rich: Oakmere Butcher Block Conditioner',
                   desc='A dry end-grain cutting board conditioned with Oakmere Butcher Block Conditioner, before and after.'),
+    'boot': dict(file='oakmere-boot-wax-video', poster='oakmere-boot-wax-video-poster.jpg', dur='PT10S',
+                 title='Oakmere Boot Wax brings dry leather boots back to life',
+                 desc='Dull, dry leather work boots conditioned and waterproofed with Oakmere Boot Wax & Leather Conditioner, before and after.'),
     'oil': dict(file='oakmere-cutting-board-oil-video', poster='oakmere-cutting-board-oil-video-poster.jpg', dur='PT10S',
                 title='Oakmere Cutting Board Oil and Butcher Block Conditioner in action',
                 desc='Oil soaks in, conditioner seals, and water beads right off the board.'),
@@ -248,8 +251,8 @@ def video_ld(key, path):
     return {'@type': 'VideoObject', '@id': url(path) + '#video-' + key, 'name': v['title'], 'description': v['desc'],
             'thumbnailUrl': [url('/images/' + v['poster'])], 'uploadDate': '2026-11-16T09:00:00-05:00', 'duration': v['dur'],
             'contentUrl': url(f'/assets/video/{v["file"]}.mp4'), 'publisher': {'@id': DOMAIN + '/#org'}}
-CAT_VIDEOS = {'wood-care': ['polish'], 'kitchen-care': ['block', 'oil'], 'kits-gifts': ['polish', 'block', 'oil']}
-VIDEO_PRODUCT = {'polish': 'wood-polish-200g', 'block': 'butcher-block-200g', 'oil': 'cutting-board-oil'}
+CAT_VIDEOS = {'wood-care': ['polish'], 'kitchen-care': ['block', 'oil'], 'leather-care': ['boot'], 'kits-gifts': ['polish', 'block', 'oil', 'boot']}
+VIDEO_PRODUCT = {'polish': 'wood-polish-200g', 'block': 'butcher-block-200g', 'oil': 'cutting-board-oil', 'boot': 'boot-wax-200g'}
 def videos_band(keys, title='See it in action', sub='', band='band'):
     cards = ''.join(video_block(k) for k in keys)
     cls = 'videos vgrid' + (' vgrid-1' if len(keys) == 1 else '')
@@ -689,15 +692,15 @@ def guides_hub():
 def videos_page():
     crumbs = [('Home', '/'), ('Videos', '/videos/')]
     blocks = ''
-    for k in ['polish', 'block', 'oil']:
+    for k in ['polish', 'block', 'oil', 'boot']:
         p = PROD[VIDEO_PRODUCT[k]]
         blocks += (f'<div class="vrow">{video_block(k, "h2")}<div class="vrow-cta">{product_cta(VIDEO_PRODUCT[k])}</div></div>')
-    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>Oakmere in action</h1><p>See what Canadian beeswax does for dry furniture, cutting boards and butcher block, in under 15 seconds each.</p></div></div></header>
+    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>Oakmere in action</h1><p>See what Canadian beeswax does for dry furniture, cutting boards, butcher block and leather boots, in under 15 seconds each.</p></div></div></header>
 <section class="band"><div class="wrap vlist">{blocks}</div></section>
 {gallery_strip()}'''
     title = 'Oakmere Videos | Beeswax Wood Polish & Cutting Board Care in Action'
-    desc = 'Watch Oakmere Beeswax Wood Polish restore dull furniture, and Butcher Block Conditioner and Cutting Board Oil bring dry boards back to life.'
-    out('/videos/', title, desc, page('/videos/', title, desc, body, crumbs=crumbs, ld=[video_ld(k, '/videos/') for k in ['polish', 'block', 'oil']]), priority='0.6')
+    desc = 'Watch Oakmere Beeswax Wood Polish restore dull furniture, Butcher Block Conditioner and Cutting Board Oil revive dry boards, and Boot Wax bring leather boots back to life.'
+    out('/videos/', title, desc, page('/videos/', title, desc, body, crumbs=crumbs, ld=[video_ld(k, '/videos/') for k in ['polish', 'block', 'oil', 'boot']]), priority='0.6')
 
 def faq_page():
     qas = [FAQ[k] for k in FAQ_PAGE]

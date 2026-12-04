@@ -21,7 +21,7 @@ BLOG['/guides/boot-wax-vs-conditioner-vs-polish/'] = dict(
     h1='Boot wax vs leather conditioner vs shoe polish',
     lede='Three tins that look alike on the shelf and do three very different jobs. Here is what each one does, and why boot owners who care reach for beeswax.',
     answer='Leather conditioner feeds dry leather. Shoe polish adds colour and gloss. Boot wax does the heavy lifting: it conditions the leather and seals the surface so water, slush and salt bead straight off. For work boots, winter boots and everyday leather boots, a beeswax boot wax is the one tin you need.',
-    photo='boot-wax-200g-2.jpg', product='boot-wax-200g',
+    photo='boot-wax-200g-2.jpg', video='boot', product='boot-wax-200g',
     pin=('Boot wax vs conditioner vs polish', 'What each one does for leather boots'),
     related=[WP, '/guides/beeswax-vs-mink-oil-for-leather-boots/', '/guides/can-you-use-beeswax-on-leather/', '/leather-care/'],
     faqs=[

@@ -141,6 +141,7 @@ PRODUCTS = {
         title='Boot Wax & Leather Conditioner 200 g | Beeswax | Oakmere',
         desc='Oakmere beeswax boot wax and leather conditioner for work boots, jackets, bags and belts. Waterproofs and conditions smooth leather. Coming soon to Amazon.ca.',
         tagline='Beeswax boot wax that conditions smooth leather and helps it shed water.',
+        video='boot',
         bullets=['Waterproofs and conditions smooth leather',
                  'Made with Canadian beeswax',
                  'Helps boots shed rain, salt and slush',
@@ -273,7 +274,7 @@ NEW_GUIDES['/guides/how-to-waterproof-leather-boots-with-beeswax/'] = dict(
     desc='How to waterproof leather boots with beeswax boot wax: clean, warm, apply, let it absorb and buff. Plus winter salt care and how often to re-wax.',
     h1='How to waterproof leather boots with beeswax',
     lede='Beeswax is the traditional way to keep leather boots dry and supple through rain, slush and road salt. Here is how to apply boot wax properly, and how to keep boots in shape all winter.',
-    photo='guide-leather-boots.jpg', product='boot-wax-200g',
+    photo='guide-leather-boots.jpg', video='boot', product='boot-wax-200g',
     pin=('Waterproof leather boots with beeswax', 'Clean, apply, let it absorb, buff'),
     related=['/leather-care/', '/products/boot-wax-leather-conditioner/', '/guides/how-to-polish-wood-furniture/'],
     body='''
