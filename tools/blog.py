@@ -710,3 +710,7 @@ TOPIC_OF = {  # topics for guides written before the blog
     '/cutting-board-wax/': 'kitchen', '/food-safe-wood-finish/': 'kitchen',
     '/guides/how-to-waterproof-leather-boots-with-beeswax/': 'leather',
 }
+
+# later sets live in their own files
+from blog_set4 import SET4
+BLOG.update(SET4)
