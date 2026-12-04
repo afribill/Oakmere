@@ -260,7 +260,7 @@ def video_block(key, tag='h3'):
     v = VIDEOS[key]
     return (f'<figure class="video-card"><video controls playsinline preload="none" width="1280" height="720" poster="/images/{v["poster"]}" aria-label="{e(v["title"])}">'
             f'<source src="/assets/video/{v["file"]}.mp4" type="video/mp4">Your browser cannot play this video.</video>'
-            f'<figcaption><{tag}>{e(v["title"])}</{tag}><p>{e(v["desc"])}</p></figcaption></figure>')
+            f'<figcaption><{tag}>{e(v["title"])}</{tag}></figcaption></figure>')
 
 # ------------------------------------------------------------------ page shell
 PAGES = {}
@@ -438,7 +438,7 @@ def home():
 
 <section class="band" aria-labelledby="cat-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="cat-h">Shop by category</h2><p>Beeswax care for furniture, cutting boards and leather, plus kits that make easy gifts.</p></div>
+    <div class="sec-head"><h2 id="cat-h">Shop by category</h2></div>
     <div class="ctiles">{tiles}</div>
   </div>
 </section>
@@ -479,7 +479,12 @@ def category(k):
     if k == 'leather-care': pids += ['boot-care-kit']
     if k == 'kitchen-care': pids += ['cutting-board-care-set']
     crumbs = [('Home', '/'), (c['name'], path)]
-    guides = ''.join(guide_card(g) for g in c['guides'])
+    topic = {'wood-care': 'wood', 'kitchen-care': 'kitchen', 'leather-care': 'leather'}.get(k)
+    gl = [p for p in sorted(GUIDES, key=lambda p: GUIDES[p]['date'], reverse=True) if p.startswith('/guides/') and GUIDES[p]['topic'] == topic][:6] if topic else c['guides']
+    for g in c['guides']:
+        if len(gl) < 3 and g not in gl: gl.append(g)
+    guides = ''.join(guide_card(g) for g in gl)
+    more_href = f'/guides/#{topic}' if topic else '/guides/'
     soon_note = ''
     if k == 'leather-care':
         soon_note = f'''<div class="notify-band tone-leather"><div><h2>Be first to know</h2><p>The Oakmere Boot Wax &amp; Leather Conditioner launches soon on Amazon.ca. Leave your email and we will tell you the day it is available.</p></div>
@@ -498,11 +503,12 @@ def category(k):
     {soon_note}
   </div>
 </section>
-{videos_band(CAT_VIDEOS[k], 'See it in action', 'Short videos of Oakmere at work on real wood.', 'band band-dark') if k in CAT_VIDEOS else ''}
+{videos_band(CAT_VIDEOS[k], 'See it in action', '', 'band band-dark') if k in CAT_VIDEOS else ''}
 <section class="band band-paper" aria-labelledby="cg-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="cg-h">Guides for {e(c["name"].lower())}</h2><p><a class="text-link" href="/guides/">See all guides</a></p></div>
     <div class="gcards">{guides}</div>
+    <div class="ctas center-row mt"><a class="btn btn-line" href="{more_href}">More {e(c["name"].lower())} guides</a></div>
   </div>
 </section>
 <section class="band" aria-labelledby="cf-h">

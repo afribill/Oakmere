@@ -125,7 +125,7 @@ window.OAKMERE = {
       "asinUS": "",
       "linkCA": "",
       "page": "/products/boot-wax-leather-conditioner/",
-      "images": ["boot-wax-200g-1.jpg", "boot-wax-200g-2.jpg", "boot-wax-200g-3.jpg", "boot-wax-200g-4.jpg", "boot-wax-200g-5.jpg", "boot-wax-200g-6.jpg", "boot-wax-200g-7.jpg"],
+      "images": ["boot-wax-200g-main.jpg", "boot-wax-200g-1.jpg", "boot-wax-200g-2.jpg", "boot-wax-200g-3.jpg", "boot-wax-200g-4.jpg", "boot-wax-200g-5.jpg", "boot-wax-200g-6.jpg", "boot-wax-200g-7.jpg"],
       "bestSeller": false
     },
     {
