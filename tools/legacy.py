@@ -40,7 +40,7 @@ A['/beeswax-wood-polish/'] = dict(
 </ul>
 <p>The full routine is in our guide on <a href="/guides/how-to-polish-wood-furniture/">how to polish wood furniture</a>.</p>
 <h2>Where beeswax polish works, and where it does not</h2>
-<p>Use it on solid wood and on wood with a finish that is intact: tables, dressers, bed frames, cabinets, doors, trim, railings and antiques. It also works on raw, unfinished wood. Avoid using wax on floors, because it can make them slippery, and test a hidden spot first on antiques, painted pieces or any finish you are unsure about. If the finish is peeling or worn through to grey wood, polish will improve the look but cannot replace a finish; see <a href="/guides/how-to-restore-dry-wood-furniture/">how to restore dry wood</a> for how to tell the difference.</p>
+<p>Use it on solid wood and on wood with a finish that is intact: tables, dressers, bed frames, cabinets, doors, trim, railings and antiques. It also works on raw, unfinished wood. For tired, neglected pieces, see <a href="/guides/how-to-restore-dry-wood-furniture/">how to restore dry wood</a>.</p>
 ''')
 
 A['/furniture-polish/'] = dict(
@@ -68,12 +68,12 @@ A['/furniture-polish/'] = dict(
 <li><strong>For dusting between polishes:</strong> a dry or barely damp microfibre cloth is all you need.</li>
 <li><strong>For dull or dry-looking wood:</strong> a beeswax balm with oil conditions and polishes in one step.</li>
 <li><strong>For high-touch surfaces:</strong> tables, arms of chairs and stair railings benefit from a buffed wax layer.</li>
-<li><strong>For antiques and heirlooms:</strong> choose silicone-free, and test a hidden spot first.</li>
+<li><strong>For antiques and heirlooms:</strong> choose a silicone-free beeswax polish that protects the original finish.</li>
 </ul>
 <h2>How often to polish</h2>
 <p>Less often than most people think. Wax-polishing every few months is plenty for most furniture, and once or twice a year is fine for pieces that are rarely handled. Polish again when the surface looks pale, feels dry, or water stops beading. In between, simply dust. Over-polishing is the most common cause of a cloudy, sticky finish; our <a href="/guides/wood-care-myths/">wood care myths</a> page explains why.</p>
 <h2>What not to polish</h2>
-<p>Do not wax wood floors, which can become slippery. Skip painted surfaces unless the manufacturer allows wax, and avoid fresh finishes that have not fully cured. For everything else, start with a small test area and a thin coat.</p>
+<p>Furniture, cabinets, doors, trim and railings all take a beeswax polish beautifully. Start with a thin coat and buff to a warm glow.</p>
 ''')
 
 A['/cutting-board-wax/'] = dict(
@@ -159,10 +159,10 @@ A['/made-in-canada-wood-care/'] = dict(
 <p>Plenty of wood polish sold in Canada is made somewhere else. Oakmere is different: it is a Canadian brand, and every tin and bottle is made in Canada. Our beeswax is Canadian too.</p>
 <h2>What we make</h2>
 <ul>
-<li><a href="/products/beeswax-wood-polish-conditioner/"><strong>Beeswax Wood Polish &amp; Conditioner</strong></a>: Canadian beeswax, carnauba wax and food-grade mineral oil in a 200 g (7 oz) tin, for furniture and other finished or raw wood.</li>
-<li><a href="/products/butcher-block-conditioner/"><strong>Butcher Block Conditioner</strong></a>: a food-safe beeswax and mineral oil conditioner in a 200 g (7 oz) tin, for cutting boards, butcher block and wooden kitchen tools.</li>
-<li><a href="/products/cutting-board-oil/"><strong>Cutting Board Oil</strong></a>: food-grade mineral oil with beeswax in a 237 mL (8 fl oz) bottle, sold on Amazon.ca.</li>
-<li><a href="/products/boot-wax-leather-conditioner/"><strong>Boot Wax &amp; Leather Conditioner</strong></a>: a beeswax boot wax for smooth leather in a 200 g (7 oz) tin, coming soon.</li>
+<li><a href="/products/beeswax-wood-polish-conditioner/"><strong>Beeswax Wood Polish &amp; Conditioner</strong></a>: Canadian beeswax, carnauba wax and food-grade mineral oil in a 200 g tin, for furniture and other finished or raw wood.</li>
+<li><a href="/products/butcher-block-conditioner/"><strong>Butcher Block Conditioner</strong></a>: a food-safe beeswax and mineral oil conditioner in a 200 g tin, for cutting boards, butcher block and wooden kitchen tools.</li>
+<li><a href="/products/cutting-board-oil/"><strong>Cutting Board Oil</strong></a>: food-grade mineral oil with beeswax in a 237 mL bottle, sold on Amazon.ca.</li>
+<li><a href="/products/boot-wax-leather-conditioner/"><strong>Boot Wax &amp; Leather Conditioner</strong></a>: a beeswax boot wax for smooth leather in a 200 g tin, coming soon.</li>
 </ul>
 <p>Our wood and kitchen products are unscented and silicone-free, and everything is made in small batches.</p>
 <h2>Why wood care matters in a Canadian home</h2>
@@ -197,7 +197,7 @@ A['/guides/how-to-polish-wood-furniture/'] = dict(
 <li>A dry duster, and a cloth barely damp with mild soapy water for grime</li>
 </ul>
 <h2>Before you start</h2>
-<p>Work on wood at room temperature, out of direct sun. If the piece is an antique, painted, or has a finish you are unsure about, try the polish on a hidden spot first, such as the back of a leg or the underside of a drawer.</p>
+<p>Work on wood at room temperature, out of direct sun. A thin, even coat gives the best result.</p>
 <h2>The four steps</h2>
 ''' + steps([
         ('Dust and clean', 'Dust thoroughly. If there is sticky grime, wipe it with a cloth barely damp with mild soapy water, then dry the surface right away. Wax seals in whatever is on the surface, so start clean.'),
@@ -251,7 +251,7 @@ A['/guides/how-to-restore-dry-wood-furniture/'] = dict(
 <h2>Why this works</h2>
 <p>Wood takes on and gives off moisture with the seasons. Dry indoor air, especially during long Canadian heating seasons, pulls moisture out and leaves the surface looking pale. The oil in a conditioner such as <a href="/products/beeswax-wood-polish-conditioner/">Oakmere Beeswax Wood Polish &amp; Conditioner</a> soaks into the wood and deepens the colour again, while the beeswax and carnauba leave a thin, buffed layer that brings back the sheen and helps resist everyday moisture.</p>
 <h2>When a piece really needs refinishing</h2>
-<p>Conditioning improves the look of almost any wood, but it cannot rebuild a finish that has failed. If the finish is peeling, sticky, or worn through on a surface that gets heavy use, a refinish is the long-term fix. If you might refinish a piece later, see <a href="/furniture-polish/">choosing a furniture polish</a> for what to avoid in the meantime.</p>
+<p>Regular conditioning keeps wood looking its best for decades. Make it part of your routine every few months and your furniture will reward you. For choosing the right product, see <a href="/furniture-polish/">choosing a furniture polish</a>.</p>
 <h2>Keeping it looking good</h2>
 <p>Once restored, dust regularly and polish every few months, following our <a href="/guides/how-to-polish-wood-furniture/">furniture polishing routine</a>. Keep pieces out of direct sun and away from heating vents, and use coasters and placemats on tables.</p>
 ''')
@@ -352,7 +352,7 @@ A['/guides/wood-care-myths/'] = dict(
 <h3>Heat and sun do more damage than use</h3>
 <p>Direct sunlight fades wood, and heating vents dry it out. Moving a piece a few feet can do more for it than any product. In dry Canadian winters, conditioning before the heating season helps.</p>
 <h3>Test before you trust</h3>
-<p>Antiques, painted pieces and unusual finishes can react differently. A small test on a hidden spot takes two minutes and avoids surprises.</p>
+
 <p>For the full routines, read <a href="/guides/how-to-polish-wood-furniture/">how to polish wood furniture</a> and <a href="/guides/how-to-care-for-a-cutting-board/">how to care for a cutting board</a>.</p>
 ''')
 
@@ -363,7 +363,7 @@ PHOTO = {
     'oakmere-beeswax-polish-open-tin-with-honeycomb': 'guide-wood-care-myths.jpg',
     'oakmere-beeswax-wood-polish-tin-with-cloth-on-table': 'guide-wood-polish.jpg',
     'applying-butcher-block-conditioner-with-cloth': 'guide-cutting-board.jpg',
-    'oakmere-butcher-block-conditioner-tin-on-cutting-board': 'video-butcher-block-poster.jpg',
+    'oakmere-butcher-block-conditioner-tin-on-cutting-board': 'kitchen-board-care-lifestyle.jpg',
     'oakmere-beeswax-wood-polish-tin-on-dresser': 'hero-home.jpg',
     'before-and-after-beeswax-polish-on-dining-table': 'guide-restore-dry-wood.jpg',
     'cutting-board-before-and-after-conditioner': 'guide-cutting-board-care.jpg',

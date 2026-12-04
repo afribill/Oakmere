@@ -76,7 +76,7 @@ WHY = [
 # ------------------------------------------------------------------ navigation
 MAIN_NAV = [(CATEGORIES[k]['name'], CATEGORIES[k]['path']) for k in CAT_ORDER] + [('How-To Guides', '/guides/')]
 FOOT = [
-    ('Shop', MAIN_NAV[:4] + [('All products', '/products/')]),
+    ('Shop', MAIN_NAV[:4] + [('Shop all', '/products/')]),
     ('How-to guides', [('Beeswax polish on furniture', '/guides/how-to-polish-wood-furniture/'),
                        ('Oil and condition a cutting board', '/guides/how-to-oil-and-condition-a-cutting-board/'),
                        ('Waterproof leather boots', '/guides/how-to-waterproof-leather-boots-with-beeswax/'),
@@ -98,7 +98,7 @@ def header(cur):
         cur_attr = ' aria-current="page"' if (cur == h or (h != '/' and cur.startswith(h))) else ''
         return f'<li><a href="{h}"{cur_attr}>{e(t)}</a></li>'
     main = ''.join(link(t, h) for t, h in MAIN_NAV)
-    extra = ''.join(link(t, h) for t, h in [('All products', '/products/'), ('About', '/about/'), ('FAQ', '/faq/'), ('Contact', '/contact/')])
+    extra = ''.join(link(t, h) for t, h in [('Shop all', '/products/'), ('About', '/about/'), ('FAQ', '/faq/'), ('Contact', '/contact/')])
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="announce"><p>Free shipping on Prime orders · Now on Amazon.ca</p></div>
 <header class="site-header">
@@ -233,12 +233,15 @@ def product_ld(pid):
     return d
 
 VIDEOS = {
-    'polish': dict(file='oakmere-beeswax-wood-polish-furniture', poster='video-wood-polish-poster.jpg', dur='PT14S',
-                   title='Beeswax wood polish on solid wood furniture',
-                   desc='A dull table and dresser, a soft cloth, and a tin of Oakmere Beeswax Wood Polish & Conditioner.'),
-    'block': dict(file='oakmere-butcher-block-conditioner-cutting-board', poster='video-butcher-block-poster.jpg', dur='PT13S',
-                  title='Conditioning a dry cutting board, before and after',
-                  desc='Oakmere Butcher Block Conditioner rubbed into a dry end-grain board, with the before and after side by side.'),
+    'polish': dict(file='oakmere-beeswax-wood-polish-video', poster='oakmere-beeswax-wood-polish-video-poster.jpg', dur='PT13S',
+                   title='Oakmere Beeswax Wood Polish brings tired wood back to life',
+                   desc='A dull dining table and dresser restored to a rich, hand-rubbed glow with Oakmere Beeswax Wood Polish & Conditioner.'),
+    'block': dict(file='oakmere-butcher-block-conditioner-video', poster='oakmere-butcher-block-conditioner-video-poster.jpg', dur='PT13S',
+                  title='From dry to deep and rich: Oakmere Butcher Block Conditioner',
+                  desc='A dry end-grain cutting board conditioned with Oakmere Butcher Block Conditioner, before and after.'),
+    'oil': dict(file='oakmere-cutting-board-oil-video', poster='oakmere-cutting-board-oil-video-poster.jpg', dur='PT10S',
+                title='Oakmere Cutting Board Oil and Butcher Block Conditioner in action',
+                desc='Oil soaks in, conditioner seals, and water beads right off the board.'),
 }
 def video_ld(key, path):
     v = VIDEOS[key]
@@ -376,7 +379,7 @@ def pin_slot(slug, path, desc):
 def related_links(paths, heading='Keep reading'):
     names = {**{p: guide_title(p) for p in GUIDES}, **{CATEGORIES[k]['path']: 'Shop ' + CATEGORIES[k]['name'] for k in CAT_ORDER},
              **{PROD[i]['page']: 'Oakmere ' + PROD[i]['name'] for i in PROD if PROD[i]['page']},
-             '/about/': 'About Oakmere', '/faq/': 'Frequently asked questions', '/products/': 'All products', '/guides/': 'All guides'}
+             '/about/': 'About Oakmere', '/faq/': 'Frequently asked questions', '/products/': 'Shop all', '/guides/': 'All guides'}
     lis = ''.join(f'<li><a href="{p}">{e(names.get(p, p))}</a></li>' for p in paths)
     return f'<nav class="related" aria-label="Related pages"><h2>{heading}</h2><ul>{lis}</ul></nav>'
 
@@ -466,6 +469,7 @@ def category(k):
     if k == 'kits-gifts': pids = ['wood-polish-2-pack'] + pids
     if k == 'wood-care': pids += ['wood-care-kit']
     if k == 'leather-care': pids += ['boot-care-kit']
+    if k == 'kitchen-care': pids += ['cutting-board-care-set']
     crumbs = [('Home', '/'), (c['name'], path)]
     guides = ''.join(guide_card(g) for g in c['guides'])
     soon_note = ''
@@ -595,18 +599,27 @@ def product(pid):
     out(path, c['title'], c['desc'], page(path, c['title'], c['desc'], body, crumbs=crumbs, ld=ld, prod=pid), kind='product', priority='0.9')
 
 def products_all():
-    secs = ''
-    for k in CAT_ORDER:
-        c = CATEGORIES[k]
-        pids = [i for i in PROD if PROD[i]['category'] == k]
-        secs += f'<section class="shop-sec" aria-labelledby="s-{k}"><div class="sec-head"><h2 id="s-{k}">{e(c["name"])}</h2><p><a class="text-link" href="{c["path"]}">Shop {e(c["name"].lower())}</a></p></div>{grid(pids)}</section>'
-    crumbs = [('Home', '/'), ('All products', '/products/')]
-    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>All products</h1><p>Beeswax wood polish, butcher block conditioner, cutting board oil and boot wax, all sold on Amazon.ca.</p></div></div></header>
-<div class="band"><div class="wrap">{secs}</div></div>
+    order = ['wood-polish-200g', 'butcher-block-200g', 'cutting-board-oil', 'wood-polish-2-pack', 'cutting-board-care-set', 'boot-wax-200g', 'furniture-polish-237ml', 'wood-care-kit', 'boot-care-kit']
+    order += [i for i in PROD if i not in order]
+    def tags(i):
+        p = PROD[i]; t = [p['category']]
+        if p.get('bestSeller'): t.append('best')
+        t.append('now' if available(p) else 'soon')
+        if i in ('wood-polish-2-pack', 'cutting-board-care-set'): t.append('kits-gifts')
+        return ' '.join(t)
+    cards = ''.join(pcard(i).replace('<article class="pcard"', f'<article class="pcard" data-tags="{tags(i)}"', 1) for i in order)
+    filters = [('all', 'All'), ('best', 'Best sellers'), ('now', 'Available now'), ('wood-care', 'Wood care'), ('kitchen-care', 'Kitchen care'), ('leather-care', 'Leather care'), ('kits-gifts', 'Kits & gifts'), ('soon', 'Coming soon')]
+    chips = ''.join(f'<button type="button" class="fchip" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(v)}</button>' for k, v in filters)
+    crumbs = [('Home', '/'), ('Shop all', '/products/')]
+    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>Shop all</h1><p>The complete Oakmere range: beeswax wood polish, butcher block conditioner, cutting board oil, gift sets and leather care.</p></div></div></header>
+<div class="band"><div class="wrap">
+  <div class="shop-bar"><div class="fchips" role="group" aria-label="Filter products">{chips}</div><p class="shop-count" aria-live="polite"><span data-count>{len(order)}</span> products</p></div>
+  <div class="pgrid shop-grid">{cards}</div>
+</div></div>
 <section class="band band-paper"><div class="wrap">{why_block()}</div></section>'''
-    title = 'Shop All Oakmere Products | Wood, Kitchen & Leather Care'
-    desc = 'Shop every Oakmere product: beeswax wood polish and 2-pack, butcher block conditioner, cutting board oil, and boot wax & leather conditioner (coming soon).'
-    items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(PROD[i]['page']), 'name': 'Oakmere ' + PROD[i]['name']} for n, i in enumerate([i for i in PROD if PROD[i]['page']])]
+    title = 'Shop All Oakmere Products | Beeswax Wood, Kitchen & Leather Care'
+    desc = 'Shop the full Oakmere range: beeswax wood polish and 2-pack, butcher block conditioner, cutting board oil, gift sets and boot wax. Made in Canada, on Amazon.ca.'
+    items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(PROD[i]['page']), 'name': 'Oakmere ' + PROD[i]['name']} for n, i in enumerate([i for i in order if PROD[i]['page']])]
     out('/products/', title, desc, page('/products/', title, desc, body, crumbs=crumbs, ld=[{'@type': 'ItemList', '@id': url('/products/') + '#list', 'itemListElement': items}]), priority='0.8')
 
 def article(path):
@@ -669,8 +682,8 @@ def faq_page():
 
 def about():
     rows = [('Brand', 'Oakmere'), ('Company', 'Denejo Inc.'), ('Based in', 'Kingston, Ontario, Canada'), ('Made in', 'Canada, in small batches'),
-            ('Wood care', 'Beeswax Wood Polish & Conditioner, 200 g (7 oz); 2-Pack'), ('Kitchen care', 'Butcher Block Conditioner, 200 g (7 oz); Cutting Board Oil, 237 mL (8 fl oz)'),
-            ('Leather care', 'Boot Wax & Leather Conditioner, 200 g (7 oz), coming soon'), ('Key ingredients', 'Canadian beeswax, carnauba wax, food-grade mineral oil (USP)'),
+            ('Wood care', 'Beeswax Wood Polish & Conditioner, 200 g; 2-Pack'), ('Kitchen care', 'Butcher Block Conditioner, 200 g; Cutting Board Oil, 237 mL'),
+            ('Leather care', 'Boot Wax & Leather Conditioner, 200 g, coming soon'), ('Key ingredients', 'Canadian beeswax, carnauba wax, food-grade mineral oil (USP)'),
             ('Where to buy', 'Amazon.ca and Amazon.com'), ('Contact', SET['contactEmail'])]
     trs = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in rows)
     crumbs = [('Home', '/'), ('About', '/about/')]
@@ -679,7 +692,7 @@ def about():
   <div class="story-photo">{img('about-oakmere-workshop.jpg', 'Craftsman in a woodworking shop holding a tin of Oakmere Beeswax Wood Polish & Conditioner', w=1200, h=960)}</div>
   <div class="prose">
     <h2>{TAGLINE}</h2>
-    <p class="big">Good furniture, a well-used cutting board, a pair of leather boots: the things we keep longest are the ones we look after. Oakmere exists to make that care simple, with a few honest products that each do one job well.</p>
+    <p class="big">Good furniture, a well-used cutting board, a pair of leather boots: the things we keep longest are the ones we look after. Oakmere exists to make that care simple, with a focused range of products that each do one job exceptionally well.</p>
     <p class="big">We make everything in small batches in Canada, starting with Canadian beeswax. Our wood and kitchen care uses carnauba wax and food-grade mineral oil, with no silicone and no added fragrance. Leather care is next, beginning with our beeswax boot wax.</p>
     <p class="big">Oakmere is a brand of Denejo Inc., a Canadian company based in Kingston, Ontario.</p>
   </div>
@@ -745,7 +758,7 @@ def privacy():
 def notfound():
     body = f'''<section class="band e404"><div class="narrow center">{TREE_MASK}<h1>This page has moved on.</h1>
 <p class="lede">The link may be old, or the address may have a typo. These will get you back on track.</p>
-<div class="ctas center-row"><a class="btn btn-dark" href="/">Home</a><a class="btn btn-line" href="/products/">All products</a><a class="btn btn-line" href="/guides/">How-to guides</a></div></div></section>'''
+<div class="ctas center-row"><a class="btn btn-dark" href="/">Home</a><a class="btn btn-line" href="/products/">Shop all</a><a class="btn btn-line" href="/guides/">How-to guides</a></div></div></section>'''
     title = 'Page not found | Oakmere'
     out('/404.html', title, 'The page you were looking for could not be found.', page('/404.html', title, 'The page you were looking for could not be found.', body, robots='noindex, follow', og='/assets/og/home.jpg'))
 

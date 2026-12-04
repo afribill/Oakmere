@@ -235,3 +235,17 @@
     }
   }
 })();
+
+/* ---------- Shop all: filter chips ---------- */
+(function () {
+  var chips = document.querySelectorAll(".fchip"); if (!chips.length) return;
+  var cards = document.querySelectorAll(".shop-grid .pcard"), count = document.querySelector("[data-count]");
+  function apply(f) {
+    var n = 0;
+    cards.forEach(function (c) { var show = f === "all" || (" " + c.getAttribute("data-tags") + " ").indexOf(" " + f + " ") > -1; c.hidden = !show; if (show) n++; });
+    chips.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-filter") === f ? "true" : "false"); });
+    if (count) count.textContent = n;
+  }
+  chips.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); try { history.replaceState(null, "", b.getAttribute("data-filter") === "all" ? location.pathname : "#" + b.getAttribute("data-filter")); } catch (e) {} }); });
+  var h = location.hash.slice(1); if (h && document.querySelector('.fchip[data-filter="' + h + '"]')) apply(h);
+})();

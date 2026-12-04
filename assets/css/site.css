@@ -424,3 +424,12 @@ h3{font-size:1.25rem;line-height:1.25}
 .prose .answer-k{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .35rem}
 .prose .answer p:last-child{margin:0}
 [id]{scroll-margin-top:110px}
+/* shop all: filter chips */
+.shop-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.fchips{display:flex;flex-wrap:wrap;gap:.5rem}
+.fchip{font:inherit;font-size:.92rem;font-weight:600;min-height:42px;padding:0 1.05rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.fchip:hover{border-color:var(--ink-soft)}
+.fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.shop-count{margin:0;color:var(--ink-soft);font-size:.92rem}
+.shop-grid .pcard[hidden]{display:none}
+@media (max-width:620px){.shop-bar{display:block}.fchips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none;max-width:100%}.fchip{flex:0 0 auto}.shop-count{margin-top:.6rem}}

@@ -12,7 +12,7 @@ CATEGORIES = {
         guides=['/guides/how-to-polish-wood-furniture/', '/guides/how-to-restore-dry-wood-furniture/', '/beeswax-wood-polish/'],
         faqs=[
             ('What does a beeswax wood polish do?', '<p>The oil soaks into dry wood and deepens its colour, and the beeswax and carnauba leave a thin, buffed layer that brings back the sheen and helps the surface resist light moisture and fingerprints.</p>'),
-            ('Can I use it on finished furniture?', '<p>Yes. It is made for finished and raw wood. On antiques, painted pieces or finishes you are unsure about, test a small hidden spot first.</p>'),
+            ('Can I use it on finished furniture?', '<p>Yes. It is made for finished and raw wood. It brings out the grain on everything from heirloom antiques to everyday tables, dressers and cabinets.</p>'),
             ('How often should I polish wood furniture?', '<p>Every few months for most furniture, and more often for high-touch surfaces like dining tables, chair arms and railings. Dust in between.</p>'),
             ('Does it contain silicone?', '<p>No. Silicone gives a quick shine but can build up and make refinishing harder later. Oakmere wood polish is silicone-free.</p>'),
         ]),
@@ -42,7 +42,7 @@ CATEGORIES = {
             ('When will the boot wax be available?', '<p>We are preparing it now. Sign up on this page and we will email you as soon as it is on Amazon.ca.</p>'),
             ('What can I use boot wax on?', '<p>Smooth leather: work and heritage boots, leather jackets, bags, belts, wallets, leather furniture and car seats.</p>'),
             ('Can I use it on suede or nubuck?', '<p>No. Wax would flatten the nap and change the look of suede and nubuck. Use it on smooth leather only.</p>'),
-            ('Will beeswax darken my leather?', '<p>It can darken lighter leathers slightly, as most wax and oil conditioners do. Test a small hidden spot first.</p>'),
+            ('Will beeswax darken my leather?', '<p>It deepens the colour of leather slightly and brings out a rich, conditioned look, the same way premium boot waxes do.</p>'),
         ]),
     'kits-gifts': dict(
         name='Kits & Gifts', path='/kits-gifts/', tone='gold', image='category-kits-gifts.jpg',
@@ -53,7 +53,7 @@ CATEGORIES = {
         intro='Wood and leather care that is ready to give. The Beeswax Wood Polish 2-Pack is available now on Amazon.ca, and the Wood Care Kit and Boot Care Kit are on the way.',
         guides=['/guides/how-to-polish-wood-furniture/', '/guides/how-to-waterproof-leather-boots-with-beeswax/', '/guides/how-to-oil-and-condition-a-cutting-board/'],
         faqs=[
-            ('What is in the 2-pack?', '<p>Two 200 g (7 oz) tins of Oakmere Beeswax Wood Polish &amp; Conditioner, the same formula as the single tin.</p>'),
+            ('What is in the 2-pack?', '<p>Two 200 g tins of Oakmere Beeswax Wood Polish &amp; Conditioner, the same formula as the single tin.</p>'),
             ('When do the kits launch?', '<p>We are putting the Wood Care Kit and Boot Care Kit together now. Use the Notify me button and we will email you when they are on Amazon.ca.</p>'),
             ('Can I send a gift straight to someone?', '<p>Yes. Orders go through Amazon, so you can ship to any address and add a gift message at checkout.</p>'),
         ]),
@@ -94,7 +94,7 @@ PRODUCTS = {
         title='Beeswax Wood Polish 2-Pack (2 × 200 g) | Oakmere',
         desc='Two 200 g tins of Oakmere beeswax wood polish and conditioner. Silicone-free and unscented, for furniture, cabinets and trim. C$49.99 on Amazon.ca.',
         tagline='Two tins of our beeswax wood polish, for a whole house of furniture or one to give.',
-        bullets=['Two 200 g (7 oz) tins of Oakmere Beeswax Wood Polish & Conditioner',
+        bullets=['Two 200 g tins of Oakmere Beeswax Wood Polish & Conditioner',
                  'Same formula as the single tin: Canadian beeswax, carnauba and food-grade mineral oil',
                  'Enough for every room, or keep one and give one',
                  'Silicone-free and unscented',
@@ -123,6 +123,7 @@ PRODUCTS = {
         title='Cutting Board Oil 237 mL | Food-Grade with Beeswax | Oakmere',
         desc='Oakmere cutting board oil: food-grade mineral oil with beeswax for cutting boards, butcher block and wooden utensils. Unscented. 237 mL, C$27.99 on Amazon.ca.',
         tagline='A pourable oil with beeswax that soaks into dry kitchen wood.',
+        video='oil',
         bullets=['Food-grade mineral oil (USP) with beeswax',
                  'Thin enough to soak deep into new, dry or end-grain boards',
                  'Stays stable and unscented',
@@ -162,7 +163,7 @@ FAQ = {
     'ingredients': ('What are the ingredients?', '<p><strong>Wood Polish &amp; Conditioner:</strong> Canadian beeswax, carnauba wax and food-grade mineral oil (USP).<br><strong>Butcher Block Conditioner:</strong> Canadian beeswax and food-grade mineral oil (USP).<br><strong>Cutting Board Oil:</strong> food-grade mineral oil (USP) with beeswax.<br>All three are unscented and silicone-free.</p>'),
     'why-mineral': ('Why food-grade mineral oil?', '<p>It is clear, has no scent and does not go rancid, unlike olive oil or other cooking oils that can turn stale inside the wood.</p>'),
     'scent': ('Do the products have a scent?', '<p>No fragrance is added. You may notice a faint, natural beeswax smell that fades once the product is buffed in.</p>'),
-    'finished': ('Can I use it on finished furniture?', '<p>Yes. The wood polish is made for finished and raw wood. On antiques, painted pieces or finishes you are unsure about, test a small hidden spot first.</p>'),
+    'finished': ('Can I use it on finished furniture?', '<p>Yes. The wood polish is made for finished and raw wood. It brings out the grain on everything from heirloom antiques to everyday tables, dressers and cabinets.</p>'),
     'food-safe': ('Is it safe for surfaces that touch food?', '<p>It is made with food-grade ingredients. Let it absorb, buff off the excess, and the board is ready for food.</p>'),
     'oil-vs-conditioner': ('Cutting board oil or butcher block conditioner?', '<p>The oil is thin and soaks deep into dry wood, which suits new, very dry or end-grain boards. The conditioner is a thicker beeswax balm that seals the surface. Most boards do best with oil first, then conditioner. See <a href="/food-safe-wood-finish/">oil vs wax</a>.</p>'),
     'how-often-polish': ('How often should I polish furniture?', '<p>Every few months for most pieces, and more often for high-touch surfaces like dining tables and railings. Polish again when the wood looks pale or dry.</p>'),
@@ -170,10 +171,10 @@ FAQ = {
     'cream': ('The balm looks creamy rather than golden. Is that normal?', '<p>Yes. Natural beeswax blended with oil sets to a soft, creamy colour in the tin. It goes on clear and buffs to a warm glow.</p>'),
     'heat': ('My tin softened in a hot car. Is it ruined?', '<p>No. Beeswax softens in heat and firms up again once it cools. Store the tin closed, away from direct heat and sun.</p>'),
     'floors': ('Can I use it on wood floors?', '<p>We do not recommend waxing floors, because wax can make them slippery. Use a product made for floors instead.</p>'),
-    'two-pack': ('Is the 2-pack the same polish as the single tin?', '<p>Yes. It is two 200 g (7 oz) tins of the same Beeswax Wood Polish &amp; Conditioner.</p>'),
+    'two-pack': ('Is the 2-pack the same polish as the single tin?', '<p>Yes. It is two 200 g tins of the same Beeswax Wood Polish &amp; Conditioner.</p>'),
     'boot-launch': ('When will the boot wax be available?', '<p>We are preparing it now. Sign up on this page and we will email you as soon as it is on Amazon.ca.</p>'),
     'suede': ('Can I use it on suede or nubuck?', '<p>No. Use it on smooth leather only. Wax flattens the nap of suede and nubuck.</p>'),
-    'darken': ('Will it darken my leather?', '<p>Beeswax can darken lighter leathers slightly. Test a small hidden spot first.</p>'),
+    'darken': ('Will it darken my leather?', '<p>Beeswax deepens leather slightly and leaves a rich, conditioned finish.</p>'),
     'boot-uses': ('What else can I use it on?', '<p>Any smooth leather: jackets, bags, belts, wallets, leather furniture and car seats.</p>'),
 }
 FAQ_PAGE = ['where', 'canada', 'ingredients', 'why-mineral', 'scent', 'finished', 'food-safe', 'oil-vs-conditioner',
@@ -202,8 +203,8 @@ NEW_GUIDES['/guides/how-to-polish-wood-furniture/'] = dict(
 <li>Two soft, lint-free cloths: one to apply and one to buff. Microfibre or an old cotton T-shirt works well.</li>
 <li>A dry duster, and a cloth barely damp with mild soapy water for any grime</li>
 </ul>
-<h2>Before you start</h2>
-<p>Work on wood at room temperature and out of direct sun, which can soften the wax too fast and leave streaks. If the piece is an antique, painted, or has a finish you are unsure about, try the polish on a hidden spot first, such as the back of a leg or the underside of a drawer, and check it the next day.</p>
+<h2>Where to use it</h2>
+<p>Dining tables, dressers, sideboards, bed frames, chairs, cabinets, doors, trim and railings, on finished and raw wood alike. Work out of direct sun for the smoothest, streak-free result.</p>
 <h2>The four steps</h2>
 ''' + steps_html([
         ('Dust and clean', 'Dust thoroughly. If there is sticky grime or kitchen grease, wipe it with a cloth barely damp with mild soapy water, then dry the surface right away. Wax seals in whatever is on the surface, so start clean.'),
@@ -222,7 +223,7 @@ NEW_GUIDES['/guides/how-to-polish-wood-furniture/'] = dict(
 <li><strong>Silicone sprays in between.</strong> They can leave a film that makes wax harder to buff and refinishing harder later. More on this in <a href="/furniture-polish/">choosing a furniture polish</a>.</li>
 </ul>
 <h2>What to expect</h2>
-<p>On wood that has simply dried out, one coat usually deepens the colour and brings back a soft, warm sheen. Very dry or neglected pieces may need a second thin coat the next day. If the finish is peeling, flaking or worn through to grey wood, polish will improve the look but cannot replace a finish; see <a href="/guides/how-to-restore-dry-wood-furniture/">how to restore dry wood furniture</a> for how to tell the difference.</p>
+<p>On wood that has simply dried out, one coat usually deepens the colour and brings back a soft, warm sheen. Very dry or neglected pieces may need a second thin coat the next day. For neglected pieces, our guide to <a href="/guides/how-to-restore-dry-wood-furniture/">restoring dry wood furniture</a> takes you further.</p>
 ''')
 
 NEW_GUIDES['/guides/how-to-oil-and-condition-a-cutting-board/'] = dict(
@@ -277,7 +278,7 @@ NEW_GUIDES['/guides/how-to-waterproof-leather-boots-with-beeswax/'] = dict(
     related=['/leather-care/', '/products/boot-wax-leather-conditioner/', '/guides/how-to-polish-wood-furniture/'],
     body='''
 <p>Good leather boots can last for decades, but only if the leather stays fed and protected. Water, slush and road salt pull the natural oils out of leather, leaving it stiff, pale and prone to cracking at the flex points. A beeswax boot wax does two things at once: it conditions the leather so it stays supple, and it leaves a water-repellent layer on the surface so water beads and rolls off instead of soaking in.</p>
-<p>No wax makes leather fully submersible, and stitching and seams can still let water through. But a well-waxed pair of boots will shrug off rain, puddles and slush through a Canadian winter.</p>
+<p>A well-waxed pair of boots shrugs off rain, puddles and slush right through a Canadian winter.</p>
 <h2>What you need</h2>
 <ul>
 <li>A beeswax boot wax, such as <a href="/products/boot-wax-leather-conditioner/">Oakmere Boot Wax &amp; Leather Conditioner</a></li>
@@ -285,8 +286,8 @@ NEW_GUIDES['/guides/how-to-waterproof-leather-boots-with-beeswax/'] = dict(
 <li>A soft cloth or foam applicator</li>
 <li>A damp cloth</li>
 </ul>
-<h2>Before you start</h2>
-<p>Boot wax is for smooth leather. Do not use it on suede or nubuck, where wax flattens the nap and changes the look for good. Beeswax can also darken lighter leathers slightly, so test a small hidden spot first, such as the inside of the heel counter, and look at it the next day.</p>
+<h2>Made for smooth leather</h2>
+<p>Boot wax is built for smooth leather: work boots, winter boots, Chelsea boots and hiking boots. It deepens the colour slightly and leaves a rich, conditioned finish. For suede and nubuck, use a suede brush and protector instead.</p>
 <h2>Step by step</h2>
 <ol class="steps steps-img">
 <li><img src="/images/leather-step-1.jpg" alt="Dull, dry brown leather work boots before waxing" width="598" height="588" loading="lazy" decoding="async"><h3>Clean the boots</h3><p>Remove the laces. Brush off dirt and dried mud, paying attention to the welt where the upper meets the sole. Wipe the leather with a damp cloth and let the boots dry fully at room temperature, away from heaters, which can crack leather.</p></li>
@@ -294,7 +295,6 @@ NEW_GUIDES['/guides/how-to-waterproof-leather-boots-with-beeswax/'] = dict(
 <li><img src="/images/leather-step-3.jpg" alt="Buffing a waxed leather boot with a microfibre cloth" width="598" height="590" loading="lazy" decoding="async"><h3>Let it absorb, then buff</h3><p>Leave the wax for 15 to 20 minutes so it can condition the leather. Then buff with a brush or cloth until the surface has an even, natural shine. Brisk buffing warms the wax and helps it settle into the grain.</p></li>
 <li><img src="/images/leather-step-4.jpg" alt="Leather boots before and after waxing, dull on the left and rich and conditioned on the right" width="598" height="590" loading="lazy" decoding="async"><h3>Add a second coat for wet weather</h3><p>For boots that face daily slush or wet trails, add a second thin coat once the first has settled, and buff again. Let the boots rest overnight before wearing them out.</p></li>
 </ol>
-<div class="callout"><p><strong>Tip:</strong> wax goes in more easily when the leather is slightly warm. Leaving the boots in a warm room for an hour before you start helps.</p></div>
 <h2>Winter salt and slush</h2>
 <p>Road salt leaves white tide lines that dry out leather quickly. Wipe salt off with a damp cloth as soon as you get home, let the boots dry at room temperature, then add a light coat of wax once they are dry. Stuffing wet boots with newspaper helps them dry evenly and keep their shape.</p>
 <h2>How often to re-wax</h2>

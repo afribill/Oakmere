@@ -43,11 +43,11 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/wood-care-myths/ | wood care myths | |
 | LIVE | /beeswax-wood-polish/ | beeswax wood polish | wood wax, wood conditioner |
 | LIVE | /furniture-polish/ | furniture polish | silicone-free polish |
-| NEXT | /guides/beeswax-vs-tung-oil-vs-linseed-oil/ | beeswax vs tung oil | linseed oil, Danish oil |
-| NEXT | /guides/how-to-remove-water-rings-from-wood/ | water rings on wood table | white heat marks |
-| NEXT | /guides/how-to-hide-scratches-on-wood-furniture/ | fix scratches on wood | |
-| NEXT | /guides/how-to-care-for-antique-furniture/ | antique furniture polish | |
-| NEXT | /guides/how-often-to-polish-wood-furniture/ | how often to wax furniture | |
+| LIVE | /guides/beeswax-vs-tung-oil-vs-linseed-oil/ | beeswax vs tung oil | linseed oil, Danish oil |
+| LIVE | /guides/how-to-remove-water-rings-from-wood/ | water rings on wood table | white heat marks |
+| LIVE | /guides/how-to-hide-scratches-on-wood-furniture/ | fix scratches on wood | |
+| LIVE | /guides/how-to-care-for-antique-furniture/ | antique furniture polish | |
+| LIVE | /guides/how-often-to-polish-wood-furniture/ | how often to wax furniture | |
 | PLAN | /guides/beeswax-vs-pledge-spray-polish/ | is Pledge bad for wood | spray vs paste wax |
 | PLAN | /guides/how-to-polish-wood-kitchen-cabinets/ | wood cabinet polish | greasy cabinets |
 | PLAN | /guides/how-to-care-for-wood-dining-table/ | dining table care | |
@@ -65,12 +65,12 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/how-to-care-for-a-cutting-board/ | cutting board care | |
 | LIVE | /cutting-board-wax/ | cutting board wax | board butter |
 | LIVE | /food-safe-wood-finish/ | food safe wood finish | |
-| NEXT | /guides/how-to-season-a-new-cutting-board/ | season new cutting board | first oiling |
-| NEXT | /guides/how-to-care-for-butcher-block-countertops/ | butcher block countertop care | oiling counters |
-| NEXT | /guides/mineral-oil-vs-olive-oil-for-cutting-boards/ | best oil for cutting board | coconut oil, olive oil rancid |
-| NEXT | /guides/how-to-clean-a-wooden-cutting-board/ | clean wooden cutting board | sanitize, lemon and salt |
+| LIVE | /guides/how-to-season-a-new-cutting-board/ | season new cutting board | first oiling |
+| LIVE | /guides/how-to-care-for-butcher-block-countertops/ | butcher block countertop care | oiling counters |
+| LIVE | /guides/mineral-oil-vs-olive-oil-for-cutting-boards/ | best oil for cutting board | coconut oil, olive oil rancid |
+| LIVE | /guides/how-to-clean-a-wooden-cutting-board/ | clean wooden cutting board | sanitize, lemon and salt |
 | NEXT | /guides/how-to-fix-a-cracked-or-warped-cutting-board/ | cracked cutting board | warped board |
-| PLAN | /guides/how-often-to-oil-a-cutting-board/ | how often to oil cutting board | |
+| LIVE | /guides/how-often-to-oil-a-cutting-board/ | how often to oil cutting board | |
 | PLAN | /guides/how-to-care-for-wooden-spoons-and-utensils/ | wooden spoon oil | |
 | PLAN | /guides/how-to-care-for-a-charcuterie-board/ | charcuterie board care | |
 | PLAN | /guides/how-to-remove-stains-and-smells-from-a-cutting-board/ | cutting board smells | |
@@ -79,7 +79,8 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | PLAN | /guides/end-grain-vs-edge-grain-boards/ | end grain cutting board care | |
 
 ## Rules for every article
-- Facts only: no claims about Oakmere products beyond what Dennis has confirmed.
+- Voice: confident Oakmere expert. Lead with the result, recommend Oakmere, no hedging or caveats, no extra steps for the customer.
+- No product claims beyond what Dennis has confirmed (ingredients, sizes, prices).
 - One main keyword in title, H1, first paragraph and URL. Variants as H2s and FAQs.
 - Short-answer box at the top (40–70 words), then the detail.
 - Link to 2–4 related guides and the matching product.
