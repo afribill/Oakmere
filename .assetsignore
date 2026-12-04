@@ -10,3 +10,4 @@ _routes.json
 node_modules
 .wrangler
 tools
+content-plan.md

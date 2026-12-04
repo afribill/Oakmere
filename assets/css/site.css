@@ -416,3 +416,11 @@ h3{font-size:1.25rem;line-height:1.25}
   .fbottom{flex-direction:column}
 }
 @media print{.site-header,.announce,.signup,.popup,.site-footer,.pin-save,.gallery-band{display:none!important}}
+/* blog: topic chips, short answer box */
+.topic-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.topic-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}
+.topic-chip:hover{background:rgba(255,255,255,.12)}
+.prose .answer{background:#fff;border:1px solid var(--line);border-left:4px solid var(--tone,var(--gold));border-radius:0 12px 12px 0;padding:1.1rem 1.3rem;margin:0 0 1.75rem}
+.prose .answer-k{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 .35rem}
+.prose .answer p:last-child{margin:0}
+[id]{scroll-margin-top:110px}

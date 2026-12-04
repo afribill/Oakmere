@@ -27,7 +27,11 @@ def load_store():
 STORE = load_store()
 SET = STORE['settings']
 PROD = {p['id']: p for p in STORE['products']}
-GUIDES = dict(legacy.A); GUIDES.update(NEW_GUIDES)
+from blog import BLOG, TOPICS, TOPIC_OF
+GUIDES = dict(legacy.A); GUIDES.update(NEW_GUIDES); GUIDES.update(BLOG)
+for _p, _g in GUIDES.items(): _g.setdefault('topic', TOPIC_OF.get(_p, 'wood')); _g.setdefault('date', '2026-11-16')
+MONTHS = 'January February March April May June July August September October November December'.split()
+def nice_date(d): y, m, dd = d.split('-'); return f'{MONTHS[int(m)-1]} {int(dd)}, {y}'
 
 def e(s): return html.escape(str(s), quote=True)
 def url(p): return DOMAIN + p
@@ -613,11 +617,14 @@ def article(path):
     tone = CATEGORIES[PROD[ctas[0]]['category']]['tone'] if ctas else 'wood'
     pin_desc = f'{g["pin"][0]}: {g["pin"][1]}. From Oakmere.'
     video = f'<div class="videos one">{video_block(g["video"], "h2")}</div>' if g.get('video') else ''
-    body = f'''<header class="cat-banner slim tone-{tone}"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>{e(cap(g['h1']))}</h1><p>{e(g['lede'])}</p><p class="byline">By Oakmere. Updated December 2026.</p></div></div></header>
+    answer = f'<div class="answer"><p class="answer-k">Short answer</p><p>{e(g["answer"])}</p></div>' if g.get('answer') else ''
+    faqs = f'<h2>Questions people ask</h2>{faq_list(g["faqs"])}' if g.get('faqs') else ''
+    body = f'''<header class="cat-banner slim tone-{tone}"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>{e(cap(g['h1']))}</h1><p>{e(g['lede'])}</p><p class="byline">By Oakmere · {nice_date(g['date'])}</p></div></div></header>
 <div class="band"><div class="wrap two-col">
   <article class="prose">
-    {video}
+    {answer}{video}
     {g['body']}
+    {faqs}
     <h2>Products in this guide</h2>
     {''.join(product_cta(x) for x in ctas)}
     {related_links(g['related'])}
@@ -626,24 +633,29 @@ def article(path):
 </div></div>'''
     og = '/assets/og/' + path.strip('/').replace('/', '-') + '.jpg'
     ld = [{'@type': 'Article', '@id': url(path) + '#article', 'headline': cap(g['h1']), 'description': g['desc'],
-           'image': [url('/images/' + g['photo']), url(f'/assets/pins/{slug}-pin.jpg')], 'datePublished': '2026-11-16', 'dateModified': TODAY,
+           'image': [url('/images/' + g['photo']), url(f'/assets/pins/{slug}-pin.jpg')], 'datePublished': g['date'], 'dateModified': TODAY,
            'author': {'@id': DOMAIN + '/#org'}, 'publisher': {'@id': DOMAIN + '/#org'}, 'mainEntityOfPage': {'@id': url(path) + '#webpage'}, 'inLanguage': 'en-CA'}]
     if g.get('video'): ld.append(video_ld(g['video'], path))
+    if g.get('faqs'): ld.append(faq_ld(path, g['faqs']))
     out(path, g['title'], g['desc'], page(path, g['title'], g['desc'], body, crumbs=crumbs, ld=ld, og_type='article', og=og), kind=g['kind'], priority='0.8')
 
 def guides_hub():
-    starters = ['/guides/how-to-polish-wood-furniture/', '/guides/how-to-oil-and-condition-a-cutting-board/', '/guides/how-to-waterproof-leather-boots-with-beeswax/']
-    more = [p for p, g in GUIDES.items() if g['kind'] == 'guide' and p not in starters]
-    learn = [p for p, g in GUIDES.items() if g['kind'] == 'learn']
+    allp = sorted(GUIDES, key=lambda p: (GUIDES[p]['date'], GUIDES[p]['kind'] == 'guide'), reverse=True)
+    latest = [p for p in allp if p.startswith('/guides/')][:3]
+    chips = ''.join(f'<a class="topic-chip" href="#{k}">{e(v[0])}</a>' for k, v in TOPICS.items())
+    secs = ''
+    for n, (k, (name, blurb)) in enumerate(TOPICS.items()):
+        ps = [p for p in allp if GUIDES[p]['topic'] == k]
+        secs += (f'<section class="band{" band-paper" if n % 2 == 0 else ""}" id="{k}"><div class="wrap"><div class="sec-head"><h2>{e(name)}</h2><p>{e(blurb)}</p></div>'
+                 f'<div class="gcards">{"".join(guide_card(p) for p in ps)}</div></div></section>')
     crumbs = [('Home', '/'), ('How-To Guides', '/guides/')]
-    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>How-to guides</h1><p>Practical, step-by-step help for wood furniture, cutting boards and leather boots. Save the ones you need and come back when it is time.</p></div></div></header>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>Start here</h2></div><div class="gcards">{''.join(guide_card(p) for p in starters)}</div></div></section>
-<section class="band band-paper"><div class="wrap"><div class="sec-head"><h2>More care guides</h2></div><div class="gcards">{''.join(guide_card(p) for p in more)}</div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>Know your wood care</h2><p>What the products are, how they differ, and how to choose.</p></div><div class="gcards">{''.join(guide_card(p) for p in learn)}</div></div></section>
+    body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>How-to guides</h1><p>The Oakmere care journal: practical, step-by-step help for wood furniture, cutting boards, butcher block and leather boots.</p><nav class="topic-chips" aria-label="Guide topics">{chips}</nav></div></div></header>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Latest guides</h2></div><div class="gcards">{''.join(guide_card(p) for p in latest)}</div></div></section>
+{secs}
 {gallery_strip()}'''
-    title = 'How-To Guides: Wood, Cutting Board & Leather Care | Oakmere'
-    desc = 'Step-by-step Oakmere guides: using beeswax polish on furniture, oiling and conditioning a cutting board, waterproofing leather boots, and more.'
-    items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(p), 'name': guide_title(p)} for n, p in enumerate(starters + more + learn)]
+    title = 'How-To Guides & Care Journal: Wood, Cutting Board & Leather Boot Care | Oakmere'
+    desc = 'Oakmere care guides: how to polish wood furniture with beeswax, oil and condition cutting boards, and clean, wax and waterproof leather boots.'
+    items = [{'@type': 'ListItem', 'position': n + 1, 'url': url(p), 'name': guide_title(p)} for n, p in enumerate(allp)]
     out('/guides/', title, desc, page('/guides/', title, desc, body, crumbs=crumbs, ld=[{'@type': 'CollectionPage', '@id': url('/guides/') + '#collection', 'name': 'How-to guides', 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}]), priority='0.8')
 
 def faq_page():
