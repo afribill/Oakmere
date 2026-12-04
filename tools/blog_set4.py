@@ -6,7 +6,7 @@ WPL = '<a href="/products/beeswax-wood-polish-conditioner/">Oakmere Beeswax Wood
 BBC = '<a href="/products/butcher-block-conditioner/">Oakmere Butcher Block Conditioner</a>'
 CBO = '<a href="/products/cutting-board-oil/">Oakmere Cutting Board Oil</a>'
 WP = '/guides/how-to-waterproof-leather-boots-with-beeswax/'
-SOON = ' Launching soon: tap <strong>Notify me</strong> below to be first in line.'
+SOON = ' Shop it on Amazon.ca.'
 
 SET4 = {}
 

@@ -10,7 +10,7 @@ WPL = '<a href="/products/beeswax-wood-polish-conditioner/">Oakmere Beeswax Wood
 BBC = '<a href="/products/butcher-block-conditioner/">Oakmere Butcher Block Conditioner</a>'
 CBO = '<a href="/products/cutting-board-oil/">Oakmere Cutting Board Oil</a>'
 WP = '/guides/how-to-waterproof-leather-boots-with-beeswax/'
-SOON = ' Launching soon: tap <strong>Notify me</strong> below to be first in line.'
+SOON = ' Shop it on Amazon.ca.'
 
 # ================================================================== set 1: leather and boot care (Dec 3, 2026)
 
@@ -335,7 +335,7 @@ BLOG['/guides/boot-care-kit-what-you-need/'] = dict(
 <h2>One wax for every pair</h2>
 <p>One good beeswax boot wax handles work boots, winter boots, Chelsea boots, leather bags and belts. Keep it simple.</p>
 <h2>The Oakmere Boot Care Kit</h2>
-<p>We are putting the essentials together in one gift-ready kit: Oakmere Boot Wax, a brush, an applicator and a cloth.'''+SOON+''' The routine itself is in <a href="'''+WP+'''">how to waterproof leather boots with beeswax</a>.</p>
+<p>The <a href="/kits-gifts/">Oakmere Boot Care Kit</a> puts the essentials together in one gift-ready box: Oakmere Boot Wax, a brush, an applicator and a cloth. The routine itself is in <a href="'''+WP+'''">how to waterproof leather boots with beeswax</a>.</p>
 ''')
 
 # ================================================================== set 2: wood furniture care (Dec 3, 2026)

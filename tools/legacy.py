@@ -162,7 +162,7 @@ A['/made-in-canada-wood-care/'] = dict(
 <li><a href="/products/beeswax-wood-polish-conditioner/"><strong>Beeswax Wood Polish &amp; Conditioner</strong></a>: Canadian beeswax, carnauba wax and food-grade mineral oil in a 200 g tin, for furniture and other finished or raw wood.</li>
 <li><a href="/products/butcher-block-conditioner/"><strong>Butcher Block Conditioner</strong></a>: a food-safe beeswax and mineral oil conditioner in a 200 g tin, for cutting boards, butcher block and wooden kitchen tools.</li>
 <li><a href="/products/cutting-board-oil/"><strong>Cutting Board Oil</strong></a>: food-grade mineral oil with beeswax in a 237 mL bottle, sold on Amazon.ca.</li>
-<li><a href="/products/boot-wax-leather-conditioner/"><strong>Boot Wax &amp; Leather Conditioner</strong></a>: a beeswax boot wax for smooth leather in a 200 g tin, coming soon.</li>
+<li><a href="/products/boot-wax-leather-conditioner/"><strong>Boot Wax &amp; Leather Conditioner</strong></a>: a beeswax boot wax for smooth leather in a 200 g tin.</li>
 </ul>
 <p>Our wood and kitchen products are unscented and silicone-free, and everything is made in small batches.</p>
 <h2>Why wood care matters in a Canadian home</h2>

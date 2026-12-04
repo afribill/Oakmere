@@ -145,19 +145,6 @@ def dialogs():
     <p class="form-msg" role="status" aria-live="polite"></p>
   </form>
   <button type="button" class="pop-no" data-close>No thanks</button>
-</dialog>
-<dialog class="popup" id="notify-popup" aria-labelledby="notify-h">
-  <button type="button" class="pop-x" data-close aria-label="Close">&times;</button>
-  <span class="tree pop-tree" aria-hidden="true"></span>
-  <h2 id="notify-h">Get notified when it launches</h2>
-  <p class="pop-sub" data-notify-name></p>
-  <form class="signup-form" data-signup data-notify-form novalidate>
-    <label class="sr-only" for="notify-email">Email address</label>
-    <input id="notify-email" type="email" name="email" autocomplete="email" placeholder="Your email address" required>
-    <button class="btn btn-gold" type="submit">Notify me</button>
-    <p class="consent">You agree to emails from Oakmere (Denejo Inc.) about this product and our news. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
-    <p class="form-msg" role="status" aria-live="polite"></p>
-  </form>
 </dialog>'''
 
 def footer():
@@ -489,11 +476,6 @@ def category(k):
     guides = ''.join(guide_card(g) for g in gl)
     more_href = f'/guides/#{topic}' if topic else '/guides/'
     soon_note = ''
-    if k == 'leather-care':
-        soon_note = f'''<div class="notify-band tone-leather"><div><h2>Be first to know</h2><p>The Oakmere Boot Wax &amp; Leather Conditioner launches soon on Amazon.ca. Leave your email and we will tell you the day it is available.</p></div>
-<form class="signup-form" data-signup data-notify-product="Boot Wax &amp; Leather Conditioner" novalidate><label class="sr-only" for="cat-notify">Email address</label>
-<div class="field-row"><input id="cat-notify" type="email" name="email" autocomplete="email" placeholder="Your email address" required><button class="btn btn-gold" type="submit">Notify me</button></div>
-<p class="consent">You agree to emails from Oakmere (Denejo Inc.) about this product and our news. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p><p class="form-msg" role="status" aria-live="polite"></p></form></div>'''
     body = f'''<header class="cat-banner tone-{c["tone"]}">
   <div class="wrap cat-inner">
     <div class="cat-copy">{crumbs_html(crumbs)}<h1>{e(c["h1"])}</h1><p>{e(c["intro"])}</p></div>
@@ -626,7 +608,7 @@ def products_all():
         if i in ('wood-polish-2-pack', 'cutting-board-care-set'): t.append('kits-gifts')
         return ' '.join(t)
     cards = ''.join(pcard(i).replace('<article class="pcard"', f'<article class="pcard" data-tags="{tags(i)}"', 1) for i in order)
-    filters = [('all', 'All'), ('best', 'Best sellers'), ('now', 'Available now'), ('wood-care', 'Wood care'), ('kitchen-care', 'Kitchen care'), ('leather-care', 'Leather care'), ('kits-gifts', 'Kits & gifts'), ('soon', 'Coming soon')]
+    filters = [('all', 'All'), ('best', 'Best sellers'), ('wood-care', 'Wood care'), ('kitchen-care', 'Kitchen care'), ('leather-care', 'Leather care'), ('kits-gifts', 'Kits & gifts')]
     chips = ''.join(f'<button type="button" class="fchip" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(v)}</button>' for k, v in filters)
     crumbs = [('Home', '/'), ('Shop all', '/products/')]
     body = f'''<header class="cat-banner tone-wood slim"><div class="wrap"><div class="cat-copy">{crumbs_html(crumbs)}<h1>Shop all</h1><p>The complete Oakmere range: beeswax wood polish, butcher block conditioner, cutting board oil, gift sets and leather care.</p></div></div></header>
@@ -714,7 +696,7 @@ def faq_page():
 def about():
     rows = [('Brand', 'Oakmere'), ('Company', 'Denejo Inc.'), ('Based in', 'Kingston, Ontario, Canada'), ('Made in', 'Canada, in small batches'),
             ('Wood care', 'Beeswax Wood Polish & Conditioner, 200 g; 2-Pack'), ('Kitchen care', 'Butcher Block Conditioner, 200 g; Cutting Board Oil, 237 mL'),
-            ('Leather care', 'Boot Wax & Leather Conditioner, 200 g, coming soon'), ('Key ingredients', 'Canadian beeswax, carnauba wax, food-grade mineral oil (USP)'),
+            ('Leather care', 'Boot Wax & Leather Conditioner, 200 g'), ('Key ingredients', 'Canadian beeswax, carnauba wax, food-grade mineral oil (USP)'),
             ('Where to buy', 'Amazon.ca and Amazon.com'), ('Contact', SET['contactEmail'])]
     trs = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in rows)
     crumbs = [('Home', '/'), ('About', '/about/')]
@@ -825,10 +807,10 @@ def llms(order):
     strip = lambda s: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html.unescape(s))).strip()
     pl = '\n'.join(f'- [{d["title"]}]({DOMAIN}{p}): {d["desc"]}' for p, d in order)
     fq = '\n\n'.join(f'Q: {q}\nA: {strip(a)}' for q, a in [FAQ[k] for k in FAQ_PAGE])
-    kits = '\n'.join(f'- {PROD[i]["name"]}: coming soon' for i in PROD if PROD[i]['category'] == 'kits-gifts')
+    kits = '\n'.join(f'- {PROD[i]["name"]}: {amazon_ca(PROD[i])}' for i in PROD if PROD[i]['category'] == 'kits-gifts')
     txt = f'''# Oakmere
 
-> Oakmere is a Canadian maker of natural beeswax care for wood, kitchen and leather. Products include beeswax wood polish and conditioner, butcher block conditioner, cutting board oil and (coming soon) boot wax and leather conditioner. Everything is small-batch made in Canada with Canadian beeswax, and sold on Amazon.ca and Amazon.com.
+> Oakmere is a Canadian maker of natural beeswax care for wood, kitchen and leather. Products include beeswax wood polish and conditioner, butcher block conditioner, cutting board oil, and boot wax and leather conditioner. Everything is small-batch made in Canada with Canadian beeswax, and sold on Amazon.ca and Amazon.com.
 
 ## Brand facts
 - Brand: Oakmere (Oakmere™), a brand of Denejo Inc.

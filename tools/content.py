@@ -34,9 +34,9 @@ CATEGORIES = {
         name='Leather Care', path='/leather-care/', tone='leather', image='category-leather-care.jpg',
         image_alt='Leather work boots with water beading on the toe beside a tin of Oakmere Boot Wax & Leather Conditioner',
         title='Boot Wax & Leather Conditioner | Oakmere Leather Care',
-        desc='Oakmere beeswax boot wax and leather conditioner for work boots, jackets, bags and belts. Coming soon to Amazon.ca. Sign up to hear first.',
+        desc='Oakmere beeswax boot wax and leather conditioner for work boots, jackets, bags and belts. Waterproofs and conditions smooth leather. Shop on Amazon.ca.',
         h1='Leather Care',
-        intro='Oakmere Boot Wax & Leather Conditioner is a beeswax leather conditioner for boots and leather gear. It works into smooth leather to keep it supple and helps boots shed water, salt and slush. It launches soon on Amazon.ca, so sign up to hear first.',
+        intro='Oakmere Boot Wax & Leather Conditioner is a beeswax leather conditioner for boots and leather gear. It works into smooth leather to keep it supple and helps boots shed water, salt and slush.',
         guides=['/guides/how-to-waterproof-leather-boots-with-beeswax/'],
         faqs=[
             ('When will the boot wax be available?', '<p>We are preparing it now. Sign up on this page and we will email you as soon as it is on Amazon.ca.</p>'),
@@ -48,13 +48,12 @@ CATEGORIES = {
         name='Kits & Gifts', path='/kits-gifts/', tone='gold', image='category-kits-gifts.jpg',
         image_alt='Oakmere boot care kit with boot wax tin, horsehair brush, applicator and buffing cloth',
         title='Wood & Leather Care Kits and Gifts | Oakmere',
-        desc='Gift-ready wood and leather care from Oakmere: the beeswax wood polish 2-pack, plus a Wood Care Kit and Boot Care Kit coming soon.',
+        desc='Gift-ready wood and leather care from Oakmere: the beeswax wood polish 2-pack, plus the Wood Care Kit and Boot Care Kit.',
         h1='Kits & Gifts',
         intro='Wood and leather care that is ready to give. The Beeswax Wood Polish 2-Pack is available now on Amazon.ca, and the Wood Care Kit and Boot Care Kit are on the way.',
         guides=['/guides/how-to-polish-wood-furniture/', '/guides/how-to-waterproof-leather-boots-with-beeswax/', '/guides/how-to-oil-and-condition-a-cutting-board/'],
         faqs=[
             ('What is in the 2-pack?', '<p>Two 200 g tins of Oakmere Beeswax Wood Polish &amp; Conditioner, the same formula as the single tin.</p>'),
-            ('When do the kits launch?', '<p>We are putting the Wood Care Kit and Boot Care Kit together now. Use the Notify me button and we will email you when they are on Amazon.ca.</p>'),
             ('Can I send a gift straight to someone?', '<p>Yes. Orders go through Amazon, so you can ship to any address and add a gift message at checkout.</p>'),
         ]),
 }
@@ -139,7 +138,7 @@ PRODUCTS = {
         faqs=['oil-vs-conditioner', 'food-safe', 'how-often-board', 'why-mineral']),
     'boot-wax-200g': dict(
         title='Boot Wax & Leather Conditioner 200 g | Beeswax | Oakmere',
-        desc='Oakmere beeswax boot wax and leather conditioner for work boots, jackets, bags and belts. Waterproofs and conditions smooth leather. Coming soon to Amazon.ca.',
+        desc='Oakmere beeswax boot wax and leather conditioner for work boots, jackets, bags and belts. Waterproofs and conditions smooth leather. Shop on Amazon.ca.',
         tagline='Beeswax boot wax that conditions smooth leather and helps it shed water.',
         video='boot',
         bullets=['Waterproofs and conditions smooth leather',
@@ -148,13 +147,13 @@ PRODUCTS = {
                  'For boots, jackets, bags, belts, wallets, leather furniture and car seats',
                  'Not for suede or nubuck'],
         about='<p>Oakmere Boot Wax &amp; Leather Conditioner is our first leather care product. It is a beeswax balm that works into smooth leather to keep it supple, then buffs to a natural shine with a water-resistant finish. It is built for Canadian winters and the boots that see them.</p>',
-        ingredients=['Canadian beeswax blend. The full ingredient list will be published at launch.'],
+        ingredients=['Canadian beeswax blend'],
         uses=['Work and heritage boots', 'Leather jackets', 'Bags and wallets', 'Belts', 'Leather furniture', 'Car seats'],
         steps=[('Clean and apply', 'Brush off dirt, then work a thin layer into the leather with a cloth or applicator.'),
                ('Let it absorb', 'Leave it 15 to 20 minutes so the wax can condition the leather.'),
                ('Buff to a shine', 'Buff with a brush or cloth for a natural shine and a water-repellent finish.')],
         guide='/guides/how-to-waterproof-leather-boots-with-beeswax/',
-        faqs=['boot-launch', 'suede', 'darken', 'boot-uses']),
+        faqs=['suede', 'darken', 'boot-uses']),
 }
 
 # Shared FAQ answers
@@ -179,7 +178,7 @@ FAQ = {
     'boot-uses': ('What else can I use it on?', '<p>Any smooth leather: jackets, bags, belts, wallets, leather furniture and car seats.</p>'),
 }
 FAQ_PAGE = ['where', 'canada', 'ingredients', 'why-mineral', 'scent', 'finished', 'food-safe', 'oil-vs-conditioner',
-            'how-often-polish', 'how-often-board', 'cream', 'heat', 'floors', 'two-pack', 'boot-launch', 'suede']
+            'how-often-polish', 'how-often-board', 'cream', 'heat', 'floors', 'two-pack', 'suede']
 
 # ------------------------------------------------------------------ new starter guides
 def steps_html(items):
