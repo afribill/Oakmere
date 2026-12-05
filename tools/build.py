@@ -274,6 +274,7 @@ def page(path, title, desc, body, crumbs=None, ld=(), og=None, og_type='website'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="p:domain_verify" content="cb0d6300613886181dd6ba24c468a15e"/>
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {canon}<meta name="robots" content="{robots}">
