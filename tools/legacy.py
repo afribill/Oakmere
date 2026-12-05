@@ -117,7 +117,7 @@ A['/food-safe-wood-finish/'] = dict(
     lede='Wood that touches food needs a finish that stays put, has no smell and never turns sticky. Here is how cutting board oil and board wax compare, and which to use when.',
     photo='oakmere-butcher-block-conditioner-tin-on-cutting-board',
     pin=('Food-safe finish for wood', 'Cutting board oil vs wax, and when to use each'),
-    cta=['oil', 'block'], related=['/cutting-board-wax/', '/guides/how-to-oil-and-condition-a-cutting-board/', '/guides/how-to-care-for-a-cutting-board/', '/products/cutting-board-oil/'],
+    cta=['oil', 'block'], related=['/guides/best-food-safe-wood-finish/', '/guides/best-finish-for-cutting-board/', '/guides/food-safe-wood-finish-for-charcuterie-board/', '/guides/mineral-oil-vs-olive-oil-for-cutting-boards/'],
     body='''
 <p>Furniture finishes like varnish, lacquer and polyurethane build a hard film on top of the wood. That is great on a dresser, but on a cutting board a knife cuts through the film, and the film chips. Boards, butcher block and wooden utensils are better served by finishes that soak in and can be renewed at home in minutes: <strong>oil</strong> and <strong>wax</strong>.</p>
 <h2>The two finishes that suit cutting boards</h2>

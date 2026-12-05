@@ -64,7 +64,10 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/how-to-oil-and-condition-a-cutting-board/ | how to oil a cutting board | condition cutting board |
 | LIVE | /guides/how-to-care-for-a-cutting-board/ | cutting board care | |
 | LIVE | /cutting-board-wax/ | cutting board wax | board butter |
-| LIVE | /food-safe-wood-finish/ | food safe wood finish | |
+| LIVE | /food-safe-wood-finish/ | food safe wood finish (hub, ranking) | food safe finish on wood |
+| LIVE | /guides/best-food-safe-wood-finish/ | best food safe wood finish | best food safe finish for wood, food safe wood, finishing wood for food use |
+| LIVE | /guides/best-finish-for-cutting-board/ | best finish for cutting board | safe finish for cutting board, best finish for chopping board, best finish for wooden chopping board |
+| LIVE | /guides/food-safe-wood-finish-for-charcuterie-board/ | food safe wood finish for charcuterie board | |
 | LIVE | /guides/how-to-season-a-new-cutting-board/ | season new cutting board | first oiling |
 | LIVE | /guides/how-to-care-for-butcher-block-countertops/ | butcher block countertop care | oiling counters |
 | LIVE | /guides/mineral-oil-vs-olive-oil-for-cutting-boards/ | best oil for cutting board | coconut oil, olive oil rancid |

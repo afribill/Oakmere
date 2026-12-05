@@ -716,3 +716,5 @@ from blog_set4 import SET4
 BLOG.update(SET4)
 from blog_set5 import SET5
 BLOG.update(SET5)
+from blog_set6 import SET6
+BLOG.update(SET6)
