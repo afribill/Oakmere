@@ -278,7 +278,7 @@ SET4['/guides/spray-furniture-polish-vs-beeswax/'] = dict(
 
 SET4['/guides/how-to-care-for-wooden-spoons-and-utensils/'] = dict(
     kind='guide', topic='kitchen', date='2026-12-04', crumb='How to care for wooden spoons and utensils',
-    title='How to Care for Wooden Spoons and Utensils | Oakmere Guide',
+    title='Food-Safe Finish for Wooden Spoons and Utensils: Care Guide | Oakmere',
     desc='How to clean, oil and condition wooden spoons, spatulas, salad bowls and utensils so they stay smooth, stain-free and crack-free for years.',
     h1='How to care for wooden spoons and utensils',
     lede='Wooden spoons, spatulas and salad servers are kitchen workhorses. A minute of care now and then keeps them smooth, fresh and crack-free for years.',
@@ -287,6 +287,7 @@ SET4['/guides/how-to-care-for-wooden-spoons-and-utensils/'] = dict(
     pin=('Care for wooden spoons and utensils', 'Wash, oil and seal'),
     related=['/guides/how-to-clean-a-wooden-cutting-board/', '/guides/how-often-to-oil-a-cutting-board/', '/guides/mineral-oil-vs-olive-oil-for-cutting-boards/', '/kitchen-care/'],
     faqs=[
+        ('What is a food-safe finish for wooden spoons?', 'Food-grade mineral oil, followed by a thin coat of beeswax conditioner. It is safe for food, keeps spoons smooth and never turns sticky.'),
         ('Can wooden spoons go in the dishwasher?', 'No. Heat and long soaking dry them out, raise the grain and cause cracks. Hand-wash and dry them instead.'),
         ('How do I fix fuzzy wooden spoons?', 'Lightly sand with fine sandpaper, wipe off the dust, then oil and condition. They come back silky smooth.'),
         ('What oil should I use on wooden utensils?', 'Food-grade mineral oil, ideally with beeswax. Cooking oils can turn rancid in the wood.'),

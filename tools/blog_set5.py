@@ -250,7 +250,7 @@ SET5['/guides/wood-vs-plastic-cutting-boards/'] = dict(
 
 SET5['/guides/how-to-care-for-a-wooden-salad-bowl/'] = dict(
     kind='guide', topic='kitchen', date='2026-12-04', crumb='How to care for a wooden salad bowl',
-    title='How to Clean and Oil a Wooden Salad Bowl | Oakmere Guide',
+    title='Food-Safe Finish for Wooden Bowls: How to Clean and Oil a Salad Bowl | Oakmere',
     desc='How to wash, oil and condition a wooden salad bowl so it never turns sticky, stays stain-free and keeps its rich colour for years.',
     h1='How to care for a wooden salad bowl',
     lede='Dressing, vinegar and water are tough on a wooden bowl. A quick wash and a regular coat of oil keep it smooth, fresh and gleaming.',
@@ -259,6 +259,7 @@ SET5['/guides/how-to-care-for-a-wooden-salad-bowl/'] = dict(
     pin=('Wooden salad bowl care', 'Wash, oil and keep it gleaming'),
     related=['/guides/how-to-care-for-wooden-spoons-and-utensils/', '/guides/mineral-oil-vs-olive-oil-for-cutting-boards/', '/guides/how-to-care-for-a-charcuterie-board/', '/kitchen-care/'],
     faqs=[
+        ('What is a food-safe finish for wooden bowls?', 'Food-grade mineral oil sealed with a beeswax conditioner. It is safe for food on contact, never goes rancid and renews in minutes.'),
         ('Why is my wooden salad bowl sticky?', 'Usually from olive or vegetable oil in dressings building up and going rancid. Wash with hot soapy water, dry, then oil with food-grade mineral oil.'),
         ('Can I put a wooden salad bowl in the dishwasher?', 'No. Hand-wash and dry it straight away to prevent warping and cracks.'),
         ('What oil is best for a wooden salad bowl?', 'Food-grade mineral oil with beeswax. It never goes rancid and keeps the bowl water-resistant.'),

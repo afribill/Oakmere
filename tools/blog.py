@@ -558,7 +558,7 @@ BLOG['/guides/how-to-season-a-new-cutting-board/'] = dict(
 
 BLOG['/guides/how-to-care-for-butcher-block-countertops/'] = dict(
     kind='guide', topic='kitchen', date='2026-12-03', crumb='How to care for butcher block countertops',
-    title='How to Care for Butcher Block Countertops: Oil, Seal & Clean | Oakmere',
+    title='Butcher Block Countertop Care: Food-Safe Oil, Sealer & Cleaning | Oakmere',
     desc='How to oil, seal and clean butcher block countertops and islands with food-safe oil and beeswax conditioner, plus a simple maintenance schedule.',
     h1='How to care for butcher block countertops',
     lede='A butcher block counter is the warm heart of a kitchen. Keep it oiled and sealed and it stays beautiful, food-safe and ready for anything.',
@@ -567,6 +567,7 @@ BLOG['/guides/how-to-care-for-butcher-block-countertops/'] = dict(
     pin=('Butcher block countertop care', 'Oil, seal and clean the easy way'),
     related=['/guides/how-to-season-a-new-cutting-board/', '/guides/how-to-clean-a-wooden-cutting-board/', '/guides/how-to-oil-and-condition-a-cutting-board/', '/kitchen-care/'],
     faqs=[
+        ('What is a food-safe finish for wood countertops?', 'Food-grade mineral oil, sealed with a beeswax butcher block conditioner. It is safe for food prep, easy to renew, and the standard finish for butcher block countertops and wooden kitchen worktops.'),
         ('What is the best oil for butcher block counters?', 'Food-grade mineral oil. It soaks in, never goes rancid and is safe for food prep. Oakmere Cutting Board Oil adds beeswax for extra protection.'),
         ('How often should I oil butcher block counters?', 'Monthly for most kitchens, and every couple of weeks around the sink.'),
         ('Can I cut directly on a butcher block counter?', 'Yes, on an oiled, food-safe surface. Clean and dry it after use and keep it conditioned.'),
@@ -718,3 +719,5 @@ from blog_set5 import SET5
 BLOG.update(SET5)
 from blog_set6 import SET6
 BLOG.update(SET6)
+from blog_set7 import SET7
+BLOG.update(SET7)

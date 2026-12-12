@@ -11,19 +11,22 @@ SET6 = {}
 
 SET6['/guides/best-food-safe-wood-finish/'] = dict(
     kind='guide', topic='kitchen', date='2026-12-05', crumb='Best food-safe wood finish',
-    title='Best Food-Safe Wood Finish: Every Option Compared | Oakmere',
-    desc='The best food-safe wood finish for cutting boards, bowls, utensils and butcher block. Mineral oil, beeswax, board butter, tung oil and more compared, plus how to finish wood for food use.',
+    title='Best Food-Safe Wood Finish: Food-Grade Options Compared | Oakmere',
+    desc='The best food-safe wood finish for cutting boards, bowls, utensils, countertops and butcher block. Food-grade oils, sealers and waxes compared, which finishes are food safe, and how to finish wood for food use.',
     h1='The best food-safe wood finish',
     lede='Not every finish belongs on wood that touches food. Here is every common option compared, the best food-safe finish for wood in your kitchen, and exactly how to finish wood for food use.',
     answer='The best food-safe wood finish for kitchen wood is food-grade mineral oil followed by a beeswax conditioner. The oil soaks deep and never goes rancid; the beeswax seals the surface so water and food juices bead off. It is safe from the moment it is applied, needs no curing, and is easy to renew at home. For cutting boards, butcher block, bowls and utensils, it is the finish professionals use.',
     photo='cutting-board-care-set-1.jpg', video='oil', product='cutting-board-oil', product2='butcher-block-200g',
     pin=('Best food-safe wood finish', 'Every option compared'),
-    related=['/food-safe-wood-finish/', '/guides/best-finish-for-cutting-board/', '/guides/food-safe-wood-finish-for-charcuterie-board/', '/guides/mineral-oil-vs-olive-oil-for-cutting-boards/'],
+    related=['/guides/food-safe-wood-sealer/', '/guides/food-safe-wood-oil/', '/guides/food-safe-wood-stain/', '/guides/food-safe-wood-conditioner/', '/guides/best-finish-for-cutting-board/', '/food-safe-wood-finish/'],
     faqs=[
         ('What is the most food-safe wood finish?', 'Food-grade mineral oil (USP) and beeswax. Both are safe for food contact the moment they are applied, with no curing time and no solvents.'),
         ('Is beeswax a food-safe finish on wood?', 'Yes. Beeswax is a natural, food-safe wax used on cutting boards, bowls and utensils. Blended with food-grade mineral oil, it makes an ideal board conditioner.'),
         ('Is mineral oil a food-safe finish?', 'Yes. Food-grade (USP) mineral oil is the standard food-safe oil for wood. It is odourless, tasteless and never turns rancid.'),
         ('Can I use olive oil as a food-safe wood finish?', 'It is food-safe to eat, but it is a poor wood finish: it can go rancid in the wood and leave a sticky, stale-smelling surface.'),
+        ('What wood finishes are food safe?', 'Food-grade mineral oil, beeswax, carnauba wax and board butters made from them are food safe on contact. Pure tung oil and raw linseed oil are food safe once fully cured. Most stains, and furniture polishes, are not made for food contact.'),
+        ('What is the best food-safe wood finish for cutting boards?', 'Food-grade mineral oil followed by a beeswax conditioner. It soaks in, so knives cannot chip it, and it renews in minutes.'),
+        ('Is food-grade the same as food-safe?', 'A food-grade finish is made from ingredients rated for food contact, such as USP mineral oil and beeswax, which is what makes it food safe on kitchen wood.'),
         ('Do food-safe finishes need to cure?', 'Mineral oil and beeswax do not; the wood is ready to use as soon as it is buffed. Drying oils such as tung and linseed need days to weeks to cure.'),
     ],
     body='''
@@ -52,6 +55,15 @@ SET6['/guides/best-food-safe-wood-finish/'] = dict(
         ('Repeat', 'Oil daily for three to five days, until the wood stops drinking it in.'),
         ('Seal with beeswax', 'Rub in a beeswax conditioner, wait 20 minutes and buff to a soft sheen. The wood is ready for food.'),
     ]) + '''
+<h2>Best food-safe wood finish for cutting boards</h2>
+<p>A cutting board is the toughest test for any finish: it is cut, scraped and washed every day. Film finishes chip under the knife. The winner is a penetrating, food-grade finish: mineral oil to protect from within, beeswax to seal the surface. See <a href="/guides/best-finish-for-cutting-board/">the best finish for a cutting board</a> for the full breakdown.</p>
+<h2>Go deeper by finish type</h2>
+<ul>
+<li><a href="/guides/food-safe-wood-sealer/">Food-safe wood sealer</a>: natural, food-grade sealers for boards, countertops and bowls.</li>
+<li><a href="/guides/food-safe-wood-oil/">Food-safe wood oil</a>: mineral, linseed, tung and cooking oils compared.</li>
+<li><a href="/guides/food-safe-wood-stain/">Food-safe wood stain, varnish and lacquer</a>: what is actually safe for food.</li>
+<li><a href="/guides/food-safe-wood-conditioner/">Food-safe wood conditioner</a>: the oil and wax blend every kitchen needs.</li>
+</ul>
 <h2>What to look for on the label</h2>
 <ul>
 <li><strong>Food-grade or USP mineral oil</strong>, not hardware-store mineral oil.</li>

@@ -7,6 +7,8 @@ box (AEO/AI answers), step lists, an FAQ block with FAQPage schema, internal lin
 To add the next set, say "update blog" and name the set (or let Claude pick the next one below).
 Articles live in tools/blog.py (sets 1-3) and tools/blog_setN.py for later sets; run `python3 tools/build.py` then `python3 tools/render.py`.
 
+Search Console (Dec 3-9, 2026): /guides/best-food-safe-wood-finish/ had 616 impressions, 12 clicks, avg position 12. Set 7 built from its queries.
+
 Status: LIVE = published · NEXT = next set · PLAN = queued
 
 ## Leather & boot care (Boot Wax & Leather Conditioner, Boot Care Kit)
@@ -68,6 +70,10 @@ Status: LIVE = published · NEXT = next set · PLAN = queued
 | LIVE | /guides/best-food-safe-wood-finish/ | best food safe wood finish | best food safe finish for wood, food safe wood, finishing wood for food use |
 | LIVE | /guides/best-finish-for-cutting-board/ | best finish for cutting board | safe finish for cutting board, best finish for chopping board, best finish for wooden chopping board |
 | LIVE | /guides/food-safe-wood-finish-for-charcuterie-board/ | food safe wood finish for charcuterie board | |
+| LIVE | /guides/food-safe-wood-sealer/ | food safe wood sealer | food grade wood sealer, natural food safe wood sealer, best sealer for wood cutting board, waterproof food safe wood finish |
+| LIVE | /guides/food-safe-wood-stain/ | food safe wood stain | food grade wood stain, is stain food safe, is lacquer food safe, food safe varnish, stain and sealer |
+| LIVE | /guides/food-safe-wood-oil/ | food safe wood oil | food safe finishing oil, mineral oil food safe, is linseed oil food safe, food safe tung oil |
+| LIVE | /guides/food-safe-wood-conditioner/ | food safe wood conditioner | food grade wood conditioner, best cutting board oil and wax |
 | LIVE | /guides/how-to-season-a-new-cutting-board/ | season new cutting board | first oiling |
 | LIVE | /guides/how-to-care-for-butcher-block-countertops/ | butcher block countertop care | oiling counters |
 | LIVE | /guides/mineral-oil-vs-olive-oil-for-cutting-boards/ | best oil for cutting board | coconut oil, olive oil rancid |
