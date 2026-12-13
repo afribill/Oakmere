@@ -11,3 +11,4 @@ node_modules
 .wrangler
 tools
 content-plan.md
+.github
