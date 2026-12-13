@@ -1,8 +1,7 @@
-# Deploys the site to Cloudflare Pages on every push to main.
-# One-time setup in GitHub > Settings > Secrets and variables > Actions:
-#   Secrets:   CLOUDFLARE_API_TOKEN  (Cloudflare token with "Cloudflare Pages: Edit")
-#              CLOUDFLARE_ACCOUNT_ID (from the Cloudflare dashboard sidebar)
-#   Variable:  CF_PAGES_PROJECT      (optional; found automatically from oakmerewoodcare.com if not set)
+# Deploys the site to Cloudflare on every push to main (works for a Pages project or a Worker).
+# One-time setup in GitHub > Settings > Secrets and variables > Actions > Secrets:
+#   CLOUDFLARE_API_TOKEN   (Cloudflare token with Workers Scripts Edit and/or Cloudflare Pages Edit)
+#   CLOUDFLARE_ACCOUNT_ID
 name: Deploy to Cloudflare Pages
 on:
   push:
@@ -20,48 +19,51 @@ jobs:
           if [ -z "$TOKEN" ]; then echo "ready=false" >> "$GITHUB_OUTPUT"; echo "::warning::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to enable auto-deploy."; else echo "ready=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v5
         if: steps.keys.outputs.ready == 'true'
-      - name: Stage site files
-        if: steps.keys.outputs.ready == 'true'
-        run: |
-          mkdir _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='tools' --exclude='functions' \
-            --exclude='README.md' --exclude='content-plan.md' --exclude='wrangler.jsonc' --exclude='worker.js' \
-            --exclude='.gitignore' --exclude='.assetsignore' ./ _site/
-      - name: Find Cloudflare Pages project
-        id: proj
+      - name: Find where oakmerewoodcare.com is served from
+        id: target
         if: steps.keys.outputs.ready == 'true'
         env:
           RAW_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           RAW_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PRESET: ${{ vars.CF_PAGES_PROJECT }}
         run: |
-          TOKEN="$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')"
-          ACCOUNT="$(printf '%s' "$RAW_ACCOUNT" | tr -d '[:space:]')"
+          TOKEN="$(printf '%s' "$RAW_TOKEN" | tr -d '[:space:]')"; ACCOUNT="$(printf '%s' "$RAW_ACCOUNT" | tr -d '[:space:]')"
           echo "::add-mask::$TOKEN"
-          echo "token length: ${#TOKEN}, starts with: ${TOKEN:0:5}..., account id length: ${#ACCOUNT}"
-          FP="$(printf '%s' "$TOKEN" | sha256sum | cut -c1-16)"
-          if [ "$FP" = "a626a156c77b2a0c" ]; then echo "::warning::This is still the OLD R2 token. Update the CLOUDFLARE_API_TOKEN secret with the new token."; else echo "token is a new one (fingerprint $FP)"; fi
-          echo "CF_TOKEN=$TOKEN" >> "$GITHUB_ENV"
-          echo "CF_ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
-          echo "--- user-token check"; curl -s -H "Authorization: Bearer $TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('success'),d.get('errors'),(d.get('result') or {}).get('status'))"
-          echo "--- account-token check"; curl -s -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/tokens/verify" | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('success'),d.get('errors'),(d.get('result') or {}).get('status'))"
-          echo "--- accounts this token can see"; curl -s -H "Authorization: Bearer $TOKEN" https://api.cloudflare.com/client/v4/accounts | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('success'),d.get('errors'),[(a['id'],a['name']) for a in d.get('result') or []])"
-          if [ -n "$PRESET" ]; then echo "name=$PRESET" >> "$GITHUB_OUTPUT"; exit 0; fi
-          curl -s -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects?per_page=50" > projects.json
+          echo "CF_TOKEN=$TOKEN" >> "$GITHUB_ENV"; echo "CF_ACCOUNT=$ACCOUNT" >> "$GITHUB_ENV"
+          API="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT"
+          curl -s -H "Authorization: Bearer $TOKEN" "$API/pages/projects?per_page=50" > pages.json
+          curl -s -H "Authorization: Bearer $TOKEN" "$API/workers/domains" > wdomains.json
+          curl -s -H "Authorization: Bearer $TOKEN" "$API/workers/scripts" > wscripts.json
           python3 - <<'PY'
           import json, os
-          d = json.load(open('projects.json'))
-          if not d.get('success'):
-              print('::error::Cloudflare refused the Pages lookup: ' + json.dumps(d.get('errors')) + ' (see the checks above)'); raise SystemExit(1)
-          ps = d.get('result') or []
-          print('Pages projects:', [(p['name'], p.get('domains')) for p in ps])
-          hit = [p['name'] for p in ps if any('oakmerewoodcare.com' in x for x in p.get('domains') or [])]
-          name = hit[0] if hit else (ps[0]['name'] if len(ps) == 1 else '')
-          if not name:
-              print('::error::No Pages project with oakmerewoodcare.com found. Projects seen: ' + str([p['name'] for p in ps])); raise SystemExit(1)
-          print('Deploying to', name)
-          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'name={name}\n')
+          out = open(os.environ['GITHUB_OUTPUT'], 'a')
+          def load(f):
+              try: return json.load(open(f))
+              except Exception as e: return {'success': False, 'errors': [str(e)]}
+          p, d, w = load('pages.json'), load('wdomains.json'), load('wscripts.json')
+          print('Pages lookup:', p.get('success'), p.get('errors'), [(x['name'], x.get('domains')) for x in p.get('result') or []])
+          print('Worker domains:', d.get('success'), d.get('errors'), [(x.get('hostname'), x.get('service')) for x in d.get('result') or []])
+          print('Worker scripts:', w.get('success'), w.get('errors'), [x.get('id') for x in w.get('result') or []])
+          hit = [x['name'] for x in p.get('result') or [] if any('oakmerewoodcare.com' in y for y in x.get('domains') or [])]
+          if hit:
+              out.write(f'kind=pages\nname={hit[0]}\n'); print('Deploying as Pages project', hit[0]); raise SystemExit(0)
+          wd = [x.get('service') for x in d.get('result') or [] if 'oakmerewoodcare.com' in (x.get('hostname') or '')]
+          if wd:
+              out.write(f'kind=worker\nname={wd[0]}\n'); print('Deploying as Worker', wd[0]); raise SystemExit(0)
+          names = [x.get('id') for x in w.get('result') or []]
+          if len(names) == 1:
+              out.write(f'kind=worker\nname={names[0]}\n'); print('Deploying as the only Worker', names[0]); raise SystemExit(0)
+          print('::error::Could not find a Pages project or Worker serving oakmerewoodcare.com with this token. See the lookups above.')
+          raise SystemExit(1)
           PY
-      - name: Deploy
-        if: steps.keys.outputs.ready == 'true'
-        run: CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT" npx --yes wrangler@3 pages deploy _site --project-name="${{ steps.proj.outputs.name }}" --branch=main --commit-dirty=true
+      - name: Deploy (Pages)
+        if: steps.target.outputs.kind == 'pages'
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='tools' --exclude='functions' \
+            --exclude='README.md' --exclude='content-plan.md' --exclude='wrangler.jsonc' --exclude='worker.js' \
+            --exclude='.gitignore' --exclude='.assetsignore' --exclude='*.json' ./ _site/
+          cp _routes.json _site/ 2>/dev/null || true
+          CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT" npx --yes wrangler@3 pages deploy _site --project-name="${{ steps.target.outputs.name }}" --branch=main --commit-dirty=true
+      - name: Deploy (Worker)
+        if: steps.target.outputs.kind == 'worker'
+        run: CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT" npx --yes wrangler@4 deploy --name "${{ steps.target.outputs.name }}"
