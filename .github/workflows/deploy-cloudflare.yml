@@ -2,7 +2,7 @@
 # One-time setup in GitHub > Settings > Secrets and variables > Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN  (Cloudflare token with "Cloudflare Pages: Edit")
 #              CLOUDFLARE_ACCOUNT_ID (from the Cloudflare dashboard sidebar)
-#   Variable:  CF_PAGES_PROJECT      (your Pages project name; defaults to "oakmere")
+#   Variable:  CF_PAGES_PROJECT      (optional; found automatically from oakmerewoodcare.com if not set)
 name: Deploy to Cloudflare Pages
 on:
   push:
@@ -27,9 +27,33 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' --exclude='tools' --exclude='functions' \
             --exclude='README.md' --exclude='content-plan.md' --exclude='wrangler.jsonc' --exclude='worker.js' \
             --exclude='.gitignore' --exclude='.assetsignore' ./ _site/
+      - name: Find Cloudflare Pages project
+        id: proj
+        if: steps.keys.outputs.ready == 'true'
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PRESET: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          if [ -n "$PRESET" ]; then echo "name=$PRESET" >> "$GITHUB_OUTPUT"; exit 0; fi
+          curl -s -H "Authorization: Bearer $TOKEN" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects?per_page=50" > projects.json
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('projects.json'))
+          if not d.get('success'):
+              print('::error::Cloudflare refused the token: ' + json.dumps(d.get('errors'))); raise SystemExit(1)
+          ps = d.get('result') or []
+          print('Pages projects:', [(p['name'], p.get('domains')) for p in ps])
+          hit = [p['name'] for p in ps if any('oakmerewoodcare.com' in x for x in p.get('domains') or [])]
+          name = hit[0] if hit else (ps[0]['name'] if len(ps) == 1 else '')
+          if not name:
+              print('::error::No Pages project with oakmerewoodcare.com found. Set the CF_PAGES_PROJECT variable.'); raise SystemExit(1)
+          print('Deploying to', name)
+          open(os.environ['GITHUB_OUTPUT'], 'a').write(f'name={name}\n')
+          PY
       - name: Deploy
         if: steps.keys.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@3 pages deploy _site --project-name="${{ vars.CF_PAGES_PROJECT || 'oakmere' }}" --branch=main --commit-dirty=true
+        run: npx --yes wrangler@3 pages deploy _site --project-name="${{ steps.proj.outputs.name }}" --branch=main --commit-dirty=true
